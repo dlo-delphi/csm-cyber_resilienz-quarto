@@ -164,14 +164,22 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 
 **IT/OT-Konvergenz** – Zusammenwachsen von IT- und OT-Systemen durch Cloud, IIoT und gemeinsame Netze. (9)
 
+**KI-Agent** – KI-Anwendung, die nicht nur antwortet, sondern selbst Werkzeuge aufruft und Aktionen in Systemen ausführt; braucht Least Privilege wie jede andere Identität. (9)
+
 **Legacy-System** – Altes, oft nicht mehr aktualisierbares System mit langem Lebenszyklus. (9)
+
+**LLMjacking** – Missbrauch gestohlener Zugangsdaten, um kostenpflichtige KI-Modelle auf Rechnung des Opfers zu nutzen oder den Zugang weiterzuverkaufen; Begriff des Sysdig Threat Research Team (2024). Kriminelle Form von Wallet DoS. (9)
 
 **Model Drift** – Schleichende Veränderung von Datenmustern, die ein Modell unbemerkt ungenau werden lässt. (9)
 
 **Predictive Maintenance** – KI-gestützte Vorhersage von Ausfällen anhand von Sensordaten. (9)
 
-**Prompt-Poisoning** – Manipulation von Eingaben, um generative KI zu unerwünschtem Verhalten zu bewegen. (9)
+**Prompt-Poisoning** – In den Unterlagen des Vorjahres verwendeter Begriff für die Manipulation von Eingaben, um generative KI zu unerwünschtem Verhalten zu bewegen; gebräuchlich ist Prompt Injection. (9)
+
+**Prompt Injection** – Anweisungen in Eingaben (direkt) oder in Dokumenten, Webseiten und E-Mails, die ein Sprachmodell als Kontext liest (indirekt), übernehmen dessen Steuerung. Für das Modell sind Daten und Befehle derselbe Text (Beispiel: EchoLeak 2025). (9)
 
 **Purdue-Modell (ISA-95)** – Referenzmodell, das industrielle Systeme in Ebenen von physischen Prozessen (Level 0) bis zu externen Partnern und Cloud (Level 5) gliedert. (9)
+
+**Safety** – Schutz von Menschen und Umwelt vor Fehlfunktionen einer Anlage; hat in der OT Vorrang vor Security und Verfügbarkeit. (9)
 
 **Wallet DoS** – Angriff, der durch übermäßige API-Nutzung Credits oder Guthaben eines Dienstanbieters aufbraucht und finanziellen Schaden verursacht. (9)

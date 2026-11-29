@@ -2240,7 +2240,14 @@ a {color:#175b84;} .subtitle {color:#555;}
   <li><a href="#übung-gamenova-gmbh" id="toc-übung-gamenova-gmbh" class="nav-link" data-scroll-target="#übung-gamenova-gmbh">Übung GameNova GmbH</a></li>
   <li><a href="#brücke-6" id="toc-brücke-6" class="nav-link" data-scroll-target="#brücke-6">Brücke</a></li>
   </ul></li>
-  <li><a href="#termin-9-sonderthemen" id="toc-termin-9-sonderthemen" class="nav-link" data-scroll-target="#termin-9-sonderthemen">Termin 9 – Sonderthemen</a></li>
+  <li><a href="#termin-9-sonderthemen" id="toc-termin-9-sonderthemen" class="nav-link" data-scroll-target="#termin-9-sonderthemen">Termin 9 – Sonderthemen</a>
+  <ul class="collapse">
+  <li><a href="#ablauf-teil-1-45-minuten" id="toc-ablauf-teil-1-45-minuten" class="nav-link" data-scroll-target="#ablauf-teil-1-45-minuten">Ablauf (Teil 1, 45 Minuten)</a></li>
+  <li><a href="#fragen-ans-plenum-7" id="toc-fragen-ans-plenum-7" class="nav-link" data-scroll-target="#fragen-ans-plenum-7">Fragen ans Plenum</a></li>
+  <li><a href="#fallstricke-7" id="toc-fallstricke-7" class="nav-link" data-scroll-target="#fallstricke-7">Fallstricke</a></li>
+  <li><a href="#fallstudien-aus-dem-skript" id="toc-fallstudien-aus-dem-skript" class="nav-link" data-scroll-target="#fallstudien-aus-dem-skript">Fallstudien aus dem Skript</a></li>
+  <li><a href="#brücke-7" id="toc-brücke-7" class="nav-link" data-scroll-target="#brücke-7">Brücke</a></li>
+  </ul></li>
   <li><a href="#termin-10-resilienz-der-zukunft" id="toc-termin-10-resilienz-der-zukunft" class="nav-link" data-scroll-target="#termin-10-resilienz-der-zukunft">Termin 10 – Resilienz der Zukunft</a></li>
   </ul>
 </nav>
@@ -3624,8 +3631,170 @@ a {color:#175b84;} .subtitle {color:#555;}
 </section>
 <section id="termin-9-sonderthemen" class="level1">
 <h1>Termin 9 – Sonderthemen</h1>
-<p>Gastvortrag: Thomas Gronenwald, Partner, Head of Product &amp; Production Security, KPMG. Im WS 2025/26 am 05.12.2025. Auf den Vorlesungsfolien steht die Schreibweise „Groenenwald“; der Foliensatz des Referenten verwendet „Gronenwald“. Die Vortragsfolien sind nicht Teil dieses Projekts.</p>
-<p>Lernziele der Fallstudien laut Skript: typische OT-Incident-Symptome erkennen, IT- und OT-Perspektiven unterscheiden, <strong>Resilienz vor Forensik priorisieren</strong>, Safety- und Security-Aspekte gemeinsam bewerten. Das Rollenspiel CISO vs. Produktionsleitung zielt auf Resilienzdenken statt Maximal-Security und auf tragfähige Kompromisse.</p>
+<p><strong>Roter Faden:</strong> Wie übertragen wir Resilienzprinzipien auf Systeme, die physische Prozesse steuern (OT) oder selbst Inhalte erzeugen (KI)? Die Sitzung hat zwei Teile: 45 Minuten Vorlesung, danach der Gastvortrag zu OT/ICS Security. Der OT-Teil der Vorlesung ist bewusst knapp (Begriffe, Dreiklang, Purdue-Modell), damit die Referentin direkt in die Praxis einsteigen kann. Der Schwerpunkt der Vorlesung liegt auf KI-Resilienz, entlang der Kette Daten → Modell → Anwendung → Werkzeuge.</p>
+<p><strong>Fälle:</strong> Viasat/Enercon 2022 (Einstieg, OT, Bezug Deutschland), Microsoft Tay 2016 (Poisoning), EchoLeak 2025 (Prompt Injection), Air Canada 2024 (Haftung für Ausgaben), LLMjacking 2024 (Wallet DoS). Keiner wiederholt sich aus früheren Terminen; Colonial Pipeline wird nur als Rückbezug genannt. Diagramme: <code>python assets/diagramme_termin09.py</code>; vorheriger Stand: <code>Präsentationen/Termin-09/mainold.qmd</code>.</p>
+<p><strong>Gastvortrag:</strong> [Name der Referentin], [Funktion, Unternehmen] – Platzhalter auf den Folien „Agenda“ und „Gastvortrag“ und auf der Lernseite vor der Sitzung ausfüllen. Die Folien der Referentin sind nicht Teil dieses Projekts. Im WS 2025/26 sprach Thomas Gronenwald, Partner, Head of Product &amp; Production Security, KPMG (05.12.2025; auf den damaligen Vorlesungsfolien „Groenenwald“).</p>
+<p><strong>Entfallen:</strong> Übung Gandalf AI – Lakera hat das Spiel eingestellt (Stand November 2026). In 45 Minuten wäre sie ohnehin nicht unterzubringen.</p>
+<section id="ablauf-teil-1-45-minuten" class="level2">
+<h2 class="anchored" data-anchor-id="ablauf-teil-1-45-minuten">Ablauf (Teil 1, 45 Minuten)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Block</th>
+<th>Folien</th>
+<th>Min.</th>
+<th>Methode und Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Einstieg</td>
+<td>Agenda, Rückblick, Lernziele</td>
+<td>3</td>
+<td>Hausaufgabe aus Termin 8: zwei Geräte ohne MFA nennen lassen</td>
+</tr>
+<tr class="even">
+<td>Fall Viasat/Enercon</td>
+<td>Einstieg: Viasat/Enercon 2022</td>
+<td>5</td>
+<td>Warum Kommunikations- und nicht Stromausfall?</td>
+</tr>
+<tr class="odd">
+<td>OT kompakt</td>
+<td>Was ist OT?, Safety – Security – Resilience</td>
+<td>5</td>
+<td>Tabelle nur überfliegen; Kernsatz Patch vs. Stillstand</td>
+</tr>
+<tr class="even">
+<td>Architektur</td>
+<td>Purdue-Modell, OT-Resilienz in fünf Punkten</td>
+<td>5</td>
+<td>Viasat ins Modell einordnen; Überleitung zum Gast</td>
+</tr>
+<tr class="odd">
+<td>KI-Kette</td>
+<td>KI-Resilienz, Bedrohungen</td>
+<td>5</td>
+<td>Welche KI-Dienste nutzen Sie?</td>
+</tr>
+<tr class="even">
+<td>Fall Tay</td>
+<td>Tay 2016, Daten-Poisoning</td>
+<td>5</td>
+<td>Wo war die Angriffsfläche?</td>
+</tr>
+<tr class="odd">
+<td>Fall EchoLeak</td>
+<td>EchoLeak 2025</td>
+<td>5</td>
+<td>Was hätte Zero Trust gesagt?</td>
+</tr>
+<tr class="even">
+<td>Fall Air Canada</td>
+<td>Air Canada 2024</td>
+<td>3</td>
+<td>Ist das ein Sicherheitsvorfall?</td>
+</tr>
+<tr class="odd">
+<td>Wallet DoS</td>
+<td>Wallet DoS, LLMjacking 2024</td>
+<td>5</td>
+<td>Welche Maßnahme aus Termin 8 hätte gegriffen?</td>
+</tr>
+<tr class="even">
+<td>Abschluss</td>
+<td>Prinzipien, Reifegrad, Was die Fälle zeigen, Kernpunkte</td>
+<td>4</td>
+<td>Reifegrad nur als Frage; Übergabe an den Gast</td>
+</tr>
+</tbody>
+</table>
+<p>Summe 45 Minuten. <strong>Bei Zeitnot:</strong> Reifegrad der KI-Governance überspringen (−1), „Resilienz gegen Daten-Poisoning“ nur zeigen (−2), Bedrohungsfolie in einem Satz (−2), Synthesetabelle als Folie stehen lassen und nur eine Zeile besprechen (−1). Die Folie „Ausblick &amp; Hausaufgabe“ nach dem Gastvortrag zeigen.</p>
+</section>
+<section id="fragen-ans-plenum-7" class="level2">
+<h2 class="anchored" data-anchor-id="fragen-ans-plenum-7">Fragen ans Plenum</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Folie</th>
+<th>Frage</th>
+<th>Erwartete Antwort</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rückblick</td>
+<td>Welches Gerät lässt sich nicht mit MFA schützen?</td>
+<td>Drucker, Kamera, Gebäudeleittechnik, Maschine; gemeinsam: lange Lebensdauer, kein Patch, Herstellerzugang. Brücke: genau das ist OT.</td>
+</tr>
+<tr class="even">
+<td>Einstieg Viasat</td>
+<td>Warum Kommunikations- und kein Stromausfall?</td>
+<td>Steuerung lokal (Level 0–2), über Satellit nur Fernüberwachung (Level 3/4). Anlagen regeln autonom weiter; Preis: Service vor Ort, Modems einzeln tauschen.</td>
+</tr>
+<tr class="odd">
+<td>Safety – Security – Resilience</td>
+<td>Nennen Sie eine Security-Maßnahme, die die Safety gefährdet.</td>
+<td>Virenscanner bremst Safety-Steuerung; Account-Lockout am Leitstand; ungetesteter Patch mit Neustart.</td>
+</tr>
+<tr class="even">
+<td>KI-Resilienz</td>
+<td>Welche KI-Dienste nutzen Sie – welche Daten sehen sie?</td>
+<td>Copilot, ChatGPT, DeepL, Notiz-Apps; sie sehen E-Mails, Dokumente, Kalender – die Daten aus Termin 8.</td>
+</tr>
+<tr class="odd">
+<td>Tay</td>
+<td>Wo war die Angriffsfläche?</td>
+<td>Die Lerndaten: Jeder Nutzer war ungeprüfter Datenlieferant. Kein Zugang zum Rechenzentrum nötig.</td>
+</tr>
+<tr class="even">
+<td>EchoLeak</td>
+<td>Was hätte Zero Trust gesagt?</td>
+<td>Assistent mit allen Rechten des Nutzers und Vertrauen in jeden Text. Besser: Least Privilege, externe Inhalte lösen keine Aktionen aus, ausgehende Links prüfen.</td>
+</tr>
+<tr class="odd">
+<td>Air Canada</td>
+<td>Ist das ein Sicherheitsvorfall?</td>
+<td>Kein Angriff, aber ein Integritätsproblem mit Haftungsfolge; Resilienzfragen: Wer prüft Ausgaben, wer korrigiert oder schaltet ab, wie schnell?</td>
+</tr>
+<tr class="even">
+<td>LLMjacking</td>
+<td>Welche Maßnahme aus Termin 8 hätte gegriffen?</td>
+<td>Least Privilege für den Schlüssel der Webanwendung (vgl. Capital One), Patch-Management, Budget-Alarme.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fallstricke-7" class="level2">
+<h2 class="anchored" data-anchor-id="fallstricke-7">Fallstricke</h2>
+<ul>
+<li><strong>OT nicht vorwegnehmen:</strong> Die Referentin bringt die OT-Praxisfälle. Triton, Stuxnet und Ransomware in Produktionsnetzen nur in einem Satz nennen.</li>
+<li><strong>Viasat ist kein Angriff auf Windräder:</strong> Ziel war nach Zuschreibung von EU, Großbritannien und USA die Ukraine; Enercon war Kollateralschaden. Die Anlagen selbst wurden nicht manipuliert.</li>
+<li><strong>46.000 US-Dollar</strong> sind eine Modellrechnung von Sysdig, kein gemeldeter Schaden.</li>
+<li><strong>EchoLeak</strong> wurde nach Microsoft nicht ausgenutzt; es ist eine Forschungsmeldung mit kritischer Bewertung.</li>
+<li><strong>Air Canada</strong> ist eine Entscheidung eines Bagatellgerichts in British Columbia (812,02 CAD); die Signalwirkung ist größer als die Rechtswirkung.</li>
+<li><strong>Begriff:</strong> „Prompt-Poisoning“ aus dem Vorjahr wird als Prompt Injection geführt (Glossar verweist).</li>
+</ul>
+</section>
+<section id="fallstudien-aus-dem-skript" class="level2">
+<h2 class="anchored" data-anchor-id="fallstudien-aus-dem-skript">Fallstudien aus dem Skript</h2>
+<p>Lernziele der Fallstudien laut Skript: typische OT-Incident-Symptome erkennen, IT- und OT-Perspektiven unterscheiden, <strong>Resilienz vor Forensik priorisieren</strong>, Safety- und Security-Aspekte gemeinsam bewerten. Das Rollenspiel CISO vs. Produktionsleitung zielt auf Resilienzdenken statt Maximal-Security und auf tragfähige Kompromisse. Die Fallstudien (SCADA, Triton, Rollenspiel, Zone-Conduit-Modell, Wiederanlaufplan, KI in OT) bleiben im Skript und auf der Lernseite als Nachbereitung; in der Sitzung ist dafür keine Zeit.</p>
+</section>
+<section id="brücke-7" class="level2">
+<h2 class="anchored" data-anchor-id="brücke-7">Brücke</h2>
+<p>Hausaufgabe: einen genutzten KI-Assistenten prüfen – welche Daten liest er, was darf er tun, was passiert bei Ausfall oder falscher Antwort? Termin 10 greift das bei autonomen Systemen auf: Wer weiß, was sein Assistent darf, kann über Autonomie mitreden.</p>
+</section>
 </section>
 <section id="termin-10-resilienz-der-zukunft" class="level1">
 <h1>Termin 10 – Resilienz der Zukunft</h1>

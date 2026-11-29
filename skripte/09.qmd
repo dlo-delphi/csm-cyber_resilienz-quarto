@@ -91,6 +91,18 @@ Moderne OT-Systeme sind nicht isoliert gebaut, sondern bestehen aus Komponenten 
 **E. Regulatorische Anforderungen**
 Regelwerke wie KRITIS-Verordnung, NIS-2, IEC 62443 und ISO 27019 verlangen inzwischen explizit Maßnahmen zur Cyber- und Betriebsresilienz von OT-Systemen.
 
+::: {.callout-tip title="Ergänzung zur Vorlesung: Viasat/Enercon 2022"}
+Am 24. Februar 2022, rund eine Stunde vor dem russischen Einmarsch in die Ukraine, griffen Unbekannte das Satellitennetz KA-SAT des US-Anbieters Viasat an. Nach dem Incident Report von Viasat vom 30. März 2022 nutzten sie ein falsch konfiguriertes VPN-Gerät, um in das vertrauenswürdige Managementsegment des Netzes zu gelangen. Von dort schickten sie legitime Managementbefehle an eine große Zahl von Modems, die deren Flash-Speicher überschrieben. Zehntausende Modems in der Ukraine und in anderen Teilen Europas fielen aus; sie waren nicht zerstört, mussten aber getauscht oder neu eingerichtet werden. Die EU, Großbritannien und die USA schrieben den Angriff am 10. Mai 2022 Russland zu.
+
+Ein Kollateralschaden traf die Windenergie in Deutschland: Beim Hersteller Enercon waren rund 5.800 Anlagen mit zusammen rund 11 Gigawatt Leistung nicht mehr aus der Ferne zu überwachen und zu steuern, weil sie an abgelegenen Standorten über KA-SAT angebunden waren. Die Anlagen liefen weiter und lieferten Strom; die Netzbetreiber behielten nach Angaben von Enercon ihren Zugriff, um das Verhalten im Stromnetz zu steuern. Enercon meldete den Vorfall an das BSI, tauschte die Modems vor Ort und hatte Mitte April rund 95 Prozent der 1.281 betroffenen Windparks wieder angebunden. Als zweiter Kommunikationsweg wurde LTE nachgerüstet.
+
+Für die OT-Resilienz zeigt der Fall zweierlei: Weil die Steuerung lokal arbeitete und nicht am Weitverkehrsnetz hing, blieb der physische Prozess stabil. Zugleich hing die Fernwartung an einem einzigen Kommunikationsweg – und an einem Dienstleister, dessen Managementzugang ins Visier eines staatlichen Angreifers geriet.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Viasat/Enercon 2022: Kommunikationsausfall, keine Abschaltung](../Präsentationen/Termin-09/assets/viasat-enercon-2022.png){fig-alt="Angreifer über VPN-Gerät ins Management, Modems überschrieben, rund 5.800 Enercon-Windanlagen ohne Fernüberwachung, laufen aber weiter" width="70%"}
+
 ## 1.4 Unterschiedliche Resilienzanforderungen: Sicherheit, Verfügbarkeit, Safety
 
 OT-Resilienz ist nicht einfach „IT-Resilienz in einer Fabrikhalle“. Sie folgt eigenen Prioritäten:
@@ -262,6 +274,8 @@ Beispiele:
 - Ein SOC, das böswillige Anomalien entdeckt → wichtig, aber nur wenn es OT-sensibel agiert
 
 OT-Resilienz bedeutet also immer **Schutz ohne Beeinträchtigung des physischen Betriebs**.
+
+![Der Dreiklang Safety – Security – Resilience](../Präsentationen/Termin-09/assets/safety-security-resilience.png){fig-alt="Safety, Security und Resilience mit je einer Leitfrage; Safety hat in der OT Vorrang" width="70%"}
 
 ## 2.4 Auswirkungen von Störungen: Von Produktionsausfall bis Menschenleben
 
@@ -1823,6 +1837,16 @@ Angreifer manipulieren Trainingsdaten oder Sensordaten, um:
 **Beispiel:**
 Manipulierte Vibrationsdaten → KI erkennt keinen Lagerschaden → Totalausfall.
 
+::: {.callout-tip title="Ergänzung zur Vorlesung: Microsoft Tay 2016"}
+Am 23. März 2016 startete Microsoft auf Twitter den Chatbot Tay, der aus Gesprächen mit Nutzern lernen sollte. Innerhalb der ersten 24 Stunden nutzte nach Angaben von Microsoft eine koordinierte Gruppe genau diese Lernfähigkeit aus und fütterte Tay gezielt mit beleidigenden und hetzerischen Inhalten. Tay gab sie wieder, Microsoft nahm den Dienst vom Netz. Am 25. März 2016 entschuldigte sich Peter Lee, Leiter von Microsoft Research, und übernahm die volle Verantwortung dafür, diese Möglichkeit nicht vorhergesehen zu haben.
+
+Tay ist ein frühes, sehr sichtbares Beispiel für Poisoning über die Eingaben: Der Angreifer braucht keinen Zugang zu Rechenzentrum oder Trainingsdaten, wenn das System aus ungeprüften Nutzereingaben lernt. Übertragen auf die OT heißt das: Wer die Sensordaten beeinflusst, aus denen ein Modell lernt, beeinflusst die Wartungsentscheidung. Schutz bieten geprüfte Datenquellen, Plausibilitätsprüfungen und versionierte Modelle, zu denen man zurückkehren kann.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Microsoft Tay 2016: in weniger als 24 Stunden umgelernt](../Präsentationen/Termin-09/assets/tay-2016.png){fig-alt="Zeitleiste Tay: Start, koordinierte Eingaben, beleidigende Tweets, Abschaltung" width="70%"}
+
 ### 3. Modellmanipulation & Supply-Chain-Risiken
 
 KI-Modelle stammen häufig von:
@@ -1927,6 +1951,44 @@ KI kann OT-Resilienz stärken, wenn:
 - sie technisch abgesichert ist
 
 Unkontrollierter KI-Einsatz erzeugt neue systemische Risiken — besonders in sicherheitskritischen Umgebungen.
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: KI-Anwendungen als Abhängigkeitskette"}
+Außerhalb der OT begegnen KI-Systeme den meisten Organisationen als Assistenten, Chatbots und zunehmend als Agenten, die selbst Werkzeuge bedienen. Für die Resilienz hilft es, eine KI-Anwendung als Kette zu betrachten: Daten (Training, Dokumente, E-Mails) → Modell (eigenes oder eines Anbieters) → Anwendung → Werkzeuge mit Rechten auf Systeme und Daten. Jedes Glied hat eigene Angriffspunkte: Poisoning bei den Daten, Ausfall oder Drift beim Modell, Prompt Injection in der Anwendung, zu weit gefasste Rechte bei den Werkzeugen. Quer dazu liegen API-Schlüssel und Budget. Anders als bei einer Datenbank repariert ein Neustart keine vergifteten Daten; Recovery heißt hier Rückkehr zu einem bekannten guten Stand von Modell und Daten.
+
+In den Unterlagen des Vorjahres hieß die Manipulation über Eingaben „Prompt-Poisoning“. Gebräuchlich ist der Begriff Prompt Injection (OWASP Top 10 für LLM-Anwendungen). Bei der indirekten Variante steckt die Anweisung nicht in der Frage des Nutzers, sondern in einem Dokument, einer Webseite oder E-Mail, die das Modell als Kontext liest.
+:::
+
+![Eine KI-Anwendung ist eine Kette](../Präsentationen/Termin-09/assets/ki-abhaengigkeit.png){fig-alt="Kette aus Daten, Modell, Anwendung und Werkzeugen mit Angriffspunkten" width="70%"}
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: EchoLeak 2025"}
+Im Juni 2025 veröffentlichte Aim Security (Aim Labs) eine Schwachstelle in Microsoft 365 Copilot, die Microsoft als CVE-2025-32711 mit CVSS 9,3 als kritisch einstufte. Ein Angreifer musste dem Opfer nur eine E-Mail mit versteckten Anweisungen schicken. Stellte der Nutzer Copilot später eine gewöhnliche Frage, zog der Assistent die E-Mail als Kontext heran, folgte den Anweisungen und baute interne Daten in einen Link ein, der sie nach außen trug – ohne dass der Nutzer etwas anklicken musste („Zero-Click“). Aim Labs meldete die Lücke im Januar 2025, Microsoft schloss sie serverseitig im Mai 2025; ein Missbrauch ist laut Microsoft nicht bekannt.
+
+Die Forscher sprechen von einer „LLM Scope Violation“: Ein nicht vertrauenswürdiger Inhalt bringt das Modell dazu, auf privilegierte Daten zuzugreifen. Für ein Sprachmodell sind Daten und Befehle derselbe Text. Daraus folgen Zero-Trust-Prinzipien für Assistenten und Agenten: nur die Rechte, die die Aufgabe braucht; externe Inhalte dürfen keine Aktionen auslösen; ausgehende Links und Aufrufe werden geprüft.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![EchoLeak 2025: eine E-Mail wird zum Befehl](../Präsentationen/Termin-09/assets/echoleak-2025.png){fig-alt="E-Mail mit versteckten Anweisungen, Nutzerfrage, Copilot zieht E-Mail und interne Daten heran, Antwort trägt Daten nach außen" width="70%"}
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: Air Canada 2024"}
+Im November 2022 buchte Jake Moffatt nach dem Tod seiner Großmutter einen Flug bei Air Canada. Der Chatbot auf der Website teilte ihm mit, er könne den ermäßigten Trauerfall-Tarif nachträglich beantragen. Das war falsch: Die im Chat verlinkte Seite schloss nachträgliche Anträge aus. Air Canada verweigerte die Erstattung und argumentierte vor dem Civil Resolution Tribunal in British Columbia unter anderem, sie hafte nicht für Informationen ihrer Vertreter – einschließlich des Chatbots. Das Tribunal nannte das am 14. Februar 2024 eine bemerkenswerte Einlassung: Der Chatbot sei Teil der Website, und das Unternehmen sei für alle Informationen auf seiner Website verantwortlich. Es sprach Moffatt insgesamt 812,02 kanadische Dollar zu (Moffatt v. Air Canada, 2024 BCCRT 149).
+
+Der Fall ist kein Angriff, aber ein Integritätsproblem mit Haftungsfolge. Für die Resilienz zählt: Wer prüft die Ausgaben, wer entscheidet über Korrektur oder Abschaltung, und wie schnell geht das? Verantwortung lässt sich nicht an ein System delegieren.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Air Canada 2024: Die Aussage der KI ist eine Aussage des Unternehmens](../Präsentationen/Termin-09/assets/air-canada-2024.png){fig-alt="Chatbot sagt falsch, Webseite sagt richtig, Tribunal: Air Canada haftet" width="70%"}
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: Wallet DoS und LLMjacking 2024"}
+Wallet DoS bezeichnet Angriffe, bei denen eine kostenpflichtige Schnittstelle so stark genutzt wird, dass Guthaben oder Budget aufgebraucht werden. Der Dienst bleibt verfügbar – der Schaden ist die Rechnung. Gegenmaßnahmen sind mandantenspezifische API-Schlüssel, Rate Limits, Budgets und Alarme pro Mandant sowie ein Monitoring, das neben der Verfügbarkeit auch Nutzung und Kosten beobachtet.
+
+Im Mai 2024 beschrieb das Threat Research Team von Sysdig die kriminelle Variante und nannte sie LLMjacking. Die Angreifer kamen über eine ungepatchte Schwachstelle im Laravel-Framework (CVE-2021-3129) in die Umgebung, lasen Cloud-Zugangsdaten aus und prüften, welche von zehn cloudbasierten KI-Diensten damit erreichbar waren. Den Zugang boten sie offenbar über einen Reverse Proxy Dritten an. Sysdig rechnete vor, dass ein solcher Missbrauch im ungünstigsten Fall über 46.000 US-Dollar Modellkosten pro Tag verursachen kann; das ist eine Modellrechnung, kein gemeldeter Schaden. Wirksam gewesen wären Patch-Management, Least Privilege für den Schlüssel der Webanwendung und Budget-Alarme.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![LLMjacking 2024: fremde Rechnung](../Präsentationen/Termin-09/assets/llmjacking-2024.png){fig-alt="Einstieg über Laravel-Schwachstelle, Cloud-Schlüssel ausgelesen, Modellzugang weiterverkauft; über 46.000 US-Dollar pro Tag" width="70%"}
 
 # Kapitel 10 – Übungen & Fallstudien zur OT-Resilienz
 

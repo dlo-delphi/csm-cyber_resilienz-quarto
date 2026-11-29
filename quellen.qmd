@@ -91,6 +91,18 @@ Die Folien, die Lernseite und die Ergänzungen im Skript zu Termin 8 belegen Zer
 - Rogers Communications, Netzausfall am 8. Juli 2022: [Xona Partners für die CRTC, Executive Summary, 07/2024](https://crtc.gc.ca/eng/publications/reports/xona2024.htm) und [Volltext, 11/2024](https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm)
 - Die Darstellung „Redundanz braucht Unabhängigkeit“ ist eine Synthese der Lehrveranstaltung aus den genannten Fällen und UniSuper (Termin 7), keine Normvorgabe
 
+## Reale Fallbeispiele in den Folien zu Termin 9
+
+Die Folien, die Lernseite und die Ergänzungen im Skript zu Termin 9 belegen OT- und KI-Resilienz mit dokumentierten Vorfällen. Den OT-Teil vertieft der Gastvortrag.
+
+- Viasat KA-SAT, Angriff am 24. Februar 2022: [Viasat, KA-SAT Network cyber attack overview, 30.03.2022](https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/); Zuschreibung an Russland: [Rat der EU, Erklärung des Hohen Vertreters vom 10.05.2022 (über Regjeringen)](https://www.regjeringen.no/no/tema/europapolitikk/fusp-erklaringer/2022/eu-erklaring-om-russiske-cyberangrep-mot-ukraina/id2912871) und [Global Affairs Canada, 10.05.2022](https://www.canada.ca/en/global-affairs/news/2022/05/statement-on-russias-malicious-cyber-activity-affecting-europe-and-ukraine.html)
+- Enercon, Fernüberwachung von rund 5.800 Windenergieanlagen gestört: [Reuters über Euronews, 28.02.2022](https://www.euronews.com/next/2022/02/28/ukraine-crisis-cyber-enercon), [dpa über ZfK zu Netzbetreiberzugriff und 30.000 Terminals](https://www.zfk.de/energie/strom/fernsteuerung-von-tausenden-windkraftanlagen-weiter-gestoert), [dpa über boerse-online zur Meldung an das BSI](https://www.boerse-online.de/dpa-afx/satelliten-stoerung-schraenkt-betrieb-von-windkraftanlagen-ein-166984.html) und [Modern Power Systems, 09.06.2022, zum Stand 19. April](https://modernpowersystems.com/features/featureenercon-turbines-disrupted-by-satellite-cyber-attack-9935239/); eine Originalmitteilung von Enercon war in der Sitzung nicht abrufbar
+- Microsoft Tay, 23.–25. März 2016: [Microsoft, Peter Lee: Learning from Tay's introduction, 25.03.2016](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/); „weniger als 24 Stunden“ nach Microsoft, genaue Abschaltzeit aus Medienberichten
+- EchoLeak, CVE-2025-32711: Veröffentlichung von Aim Security am 11.06.2025, hier über [SecurityWeek](https://www.securityweek.com/echoleak-ai-attack-enabled-theft-of-sensitive-data-via-microsoft-365-copilot/), [Infosecurity Magazine](https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai) und [heise online](https://heise.de/-10441039); der Blogbeitrag von Aim Labs wurde in der Sitzung nicht direkt abgerufen
+- Air Canada, Chatbot-Auskunft im November 2022: [Civil Resolution Tribunal, Moffatt v. Air Canada, 2024 BCCRT 149, 14.02.2024](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do) (Haftung Rn. 27, Betrag Rn. 44)
+- LLMjacking: [Sysdig Threat Research Team, LLMjacking: Stolen Cloud Credentials Used in New AI Attack, 06.05.2024](https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack) und [Folgebericht vom 18.09.2024](https://sysdig.com/blog/growing-dangers-of-llmjacking); die 46.000 US-Dollar pro Tag sind eine Modellrechnung von Sysdig (Claude 2.x über AWS Bedrock, Quote in vier Regionen), kein gemeldeter Schaden
+- Die Übung Gandalf AI (Lakera) aus dem Wintersemester 2025/26 entfällt, weil der Anbieter das Spiel eingestellt hat (Stand nach Angabe des Dozenten, November 2026)
+
 # Normen und Rahmenwerke
 
 | Referenz | Verwendung in der Lehrveranstaltung | Termine |

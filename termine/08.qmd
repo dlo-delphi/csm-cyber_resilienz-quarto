@@ -225,7 +225,7 @@ Bearbeitungszeit 60–90 Minuten; Folien, Skript und Online-Recherche erlaubt; S
 
 **Hausaufgabe:** Suchen Sie in Ihrem Umfeld ein Gerät oder System, das sich nicht mit MFA oder einem Agenten schützen lässt (Drucker, Kamera, Gebäudesteuerung, Maschine). Mit wem muss es wirklich kommunizieren – und wie würden Sie es abschotten?
 
-**Ausblick Termin 9:** Sonderthemen – OT-Resilienz mit Gastvortrag aus der Praxis und KI-Resilienz.
+**Ausblick Termin 9:** Sonderthemen – OT- und KI-Resilienz, danach Gastvortrag zu OT/ICS Security aus der Praxis.
 
 # Material aus dem Archiv
 

@@ -18,11 +18,20 @@ Nach diesem Termin können Studierende
 - Risiken durch Cyberangriffe auf OT benennen und begründen, warum klassische IT-Security dort nicht ausreicht,
 - das Purdue-Modell und das Zonen-Conduit-Prinzip zur Segmentierung anwenden,
 - Bedrohungen für KI-Systeme und Prinzipien der KI-Resilienz erläutern,
-- Human-in-the-Loop als Resilienzprinzip begründen.
+- Human-in-the-Loop als Resilienzprinzip begründen,
+- an realen Fällen erklären, warum lokale Steuerung die OT schützt (Viasat/Enercon), warum Lerndaten und Kontext Angriffsflächen sind (Tay, EchoLeak), warum Unternehmen für KI-Ausgaben haften (Air Canada) und warum der Schaden eine Rechnung sein kann (LLMjacking).
 
-# Gastvortrag: Product & Production Security (OT)
+# Einstieg: Viasat/Enercon 2022
 
-Thomas Gronenwald (KPMG) berichtet über „War Stories aus der Praxis“: Produktionsstillstände durch Cyberangriffe, die Entwicklung von getrennten zu vernetzten Produktionsnetzen und die Unterschiede zwischen IT und OT in Patch-, Change- und Sicherheitsmanagement. Die Vortragsfolien sind Material des Referenten und nicht Teil dieses Projekts. Die folgenden Inhalte stammen aus dem Vorlesungsskript.
+Am 24. Februar 2022, rund eine Stunde vor dem Einmarsch in die Ukraine, griffen Unbekannte das Satellitennetz KA-SAT von Viasat an. Über ein falsch konfiguriertes VPN-Gerät gelangten sie in das Managementsegment und machten mit Managementbefehlen Zehntausende Modems unbrauchbar; EU, Großbritannien und USA schrieben den Angriff später Russland zu. In Deutschland verlor der Hersteller Enercon die Fernüberwachung von rund 5.800 Windenergieanlagen. Die Anlagen liefen weiter und lieferten Strom, die Netzbetreiber behielten ihren Zugriff. Erst nach rund acht Wochen und dem Austausch der Modems vor Ort waren über 95 Prozent wieder angebunden.
+
+![Viasat/Enercon 2022: Kommunikationsausfall, keine Abschaltung](../Präsentationen/Termin-09/assets/viasat-enercon-2022.png){fig-alt="Angreifer über VPN-Gerät ins Management, Modems überschrieben, rund 5.800 Enercon-Windanlagen ohne Fernüberwachung, laufen aber weiter" width="65%"}
+
+Warum war das ein Kommunikationsausfall und kein Stromausfall? Weil die Steuerung der Anlagen lokal arbeitet und nicht am Weitverkehrsnetz hängt. Genau diese Trennung ist der Kern der OT-Resilienz.
+
+# Ablauf und Gastvortrag
+
+Die Sitzung hat zwei Teile: Zuerst führt die Vorlesung in rund 45 Minuten in OT-Resilienz (kompakt, als Grundlage für den Gastvortrag) und KI-Resilienz ein. Danach spricht [Name der Referentin], [Funktion, Unternehmen], über OT/ICS Security und Cyber-Resilienz in der Praxis. Die Vortragsfolien sind Material der Referentin und nicht Teil dieses Projekts. Die folgenden Inhalte stammen aus dem Vorlesungsskript; die Fälle wurden für die Vorlesung ergänzt.
 
 # Fachinhalte OT-Resilienz
 
@@ -54,6 +63,8 @@ Ein Sicherheitsupdate, das eine Maschine sekundenlang stoppt, kann in einem Stah
 - **Safety** schützt Menschen und Umwelt vor Fehlfunktionen.
 - **Security** schützt vor Cyberangriffen und Manipulation.
 - **Resilience** ermöglicht Weiterarbeit oder schnelle Erholung.
+
+![Drei Begriffe – drei Fragen](../Präsentationen/Termin-09/assets/safety-security-resilience.png){fig-alt="Safety, Security und Resilience mit je einer Leitfrage; Safety hat in der OT Vorrang" width="60%"}
 
 Safety darf durch Security nicht gefährdet werden; Security darf die Verfügbarkeit nicht beeinträchtigen; Resilience gleicht unvermeidbare Störungen aus. OT-Resilienz bedeutet Schutz ohne Beeinträchtigung des physischen Betriebs.
 
@@ -114,10 +125,15 @@ Sinnvolle Kombination: ISO 27001 oder Grundschutz für das Managementsystem, IEC
 
 KI verändert Geschäftsprozesse, schafft aber neue Abhängigkeiten. Wenn ein Chatbot plötzlich falsche Antworten gibt oder ein Modell durch fehlerhafte Daten beeinflusst wird, reicht ein Neustart nicht aus. KI-Resilienz ist die Fähigkeit einer Organisation, solche Störungen zu erkennen, abzuschwächen und daraus zu lernen – technisch und organisatorisch [@loomans2025kiresilienz].
 
+Hilfreich ist es, eine KI-Anwendung als **Kette** zu sehen: Daten → Modell → Anwendung → Werkzeuge mit Rechten. Jedes Glied hat eigene Angriffspunkte; quer dazu liegen API-Schlüssel und Budget.
+
+![Eine KI-Anwendung ist eine Kette](../Präsentationen/Termin-09/assets/ki-abhaengigkeit.png){fig-alt="Kette aus Daten, Modell, Anwendung und Werkzeugen mit Angriffspunkten Poisoning, Ausfall, Prompt Injection und zu viele Rechte" width="60%"}
+
 ## Bedrohungen für KI-Systeme
 
 - **Daten-Poisoning** – Manipulation von Trainingsdaten; verzerrt die gesamte Entscheidungslogik.
-- **Prompt-Poisoning** – manipulierte Eingaben bewegen generative Modelle zu unerwünschtem Verhalten.
+- **Prompt Injection** (in den Unterlagen des Vorjahres „Prompt-Poisoning“) – Anweisungen in Eingaben oder in gelesenen Dokumenten, Webseiten und E-Mails bewegen das Modell zu unerwünschtem Verhalten.
+- **Fehlerhafte Ausgaben** – Halluzinationen werden zu verbindlichen Aussagen des Unternehmens.
 - **Bias und Fairness-Probleme** – systematische Verzerrung durch einseitige Daten. Im Artikelentwurf als Akronym: **B**uilt-in, **I**nsensitivity to relevant differences, **A**ssumptions encoded in data or rules, **S**ystematic skew.
 - **Verfügbarkeitsangriffe** – DDoS auf rechenintensive KI-Dienste.
 - **Model Drift** – schleichende Veränderung der Datenmuster.
@@ -135,16 +151,38 @@ Bekannte Prinzipien in neuem Umfeld:
 - **Recovery** – Modelle kontrolliert auf einen definierten Zustand zurücksetzen, reproduzierbares Training
 - **Bias-Reduktion**
 - **Human in the Loop** – der Mensch bleibt Teil der Entscheidung
+- **Least Privilege für Assistenten und Agenten** – nur die Rechte, die die Aufgabe braucht (ergänzt aus den Fällen)
+- **Daten nicht als Befehle behandeln** – externe Inhalte dürfen keine Aktionen auslösen (ergänzt aus den Fällen)
 
 Organisatorisch: Schulung und Bewusstsein, Governance mit Rollen wie AI Owner oder Model Risk Officer, „kontrollierter Kontrollverlust“ im Umgang mit unerwartetem Verhalten, Graceful Degradation und systematisches Lernen aus Vorfällen. „Resilienz ist die neue Vertrauenswährung der KI-Welt.“
 
-## Fallbeispiel Daten-Poisoning
+## Daten-Poisoning: Microsoft Tay 2016
 
-Wie kann ein Angreifer Trainingsdaten manipulieren? Absicherung durch Datenvalidierung, robuste Algorithmen und regelmäßige Audits. OT-Beispiel aus dem Skript: Manipulierte Vibrationsdaten führen dazu, dass die KI keinen Lagerschaden erkennt – bis zum Totalausfall.
+Am 23. März 2016 startete Microsoft auf Twitter den Chatbot Tay, der aus Gesprächen lernen sollte. Eine koordinierte Gruppe fütterte ihn gezielt mit Hetze; binnen weniger als 24 Stunden gab Tay beleidigende Inhalte wieder und wurde abgeschaltet. Microsoft übernahm die Verantwortung dafür, diese Möglichkeit nicht vorhergesehen zu haben. **Wer aus ungeprüften Eingaben lernt, lässt Angreifer mittrainieren.**
 
-## Wallet DoS
+![Microsoft Tay 2016](../Präsentationen/Termin-09/assets/tay-2016.png){fig-alt="Zeitleiste Tay: Start, koordinierte Eingaben, beleidigende Tweets, Abschaltung binnen 24 Stunden" width="65%"}
 
-Ein Angriff, bei dem übermäßige API-Nutzung das Guthaben eines Dienstanbieters aufbraucht – technischer und finanzieller Schaden. Gegenmaßnahmen: mandantenspezifische API-Schlüssel, Rate Limits und Monitoring pro Mandant, separate Budgetgrenzen pro Mandant.
+Absicherung durch Herkunftsnachweis und Validierung der Daten, robuste Algorithmen, regelmäßige Audits und versionierte Modelle, zu denen man zurückkehren kann. OT-Beispiel aus dem Skript: Manipulierte Vibrationsdaten führen dazu, dass die KI keinen Lagerschaden erkennt – bis zum Totalausfall.
+
+## Prompt Injection: EchoLeak 2025
+
+Im Juni 2025 veröffentlichte Aim Security eine kritische Schwachstelle in Microsoft 365 Copilot (CVE-2025-32711, CVSS 9,3). Eine E-Mail mit versteckten Anweisungen genügte: Stellte der Nutzer Copilot später eine gewöhnliche Frage, zog der Assistent die E-Mail als Kontext heran und trug interne Daten über einen Link nach außen – ohne Klick des Nutzers. Microsoft schloss die Lücke im Mai 2025 serverseitig; ein Missbrauch ist nicht bekannt. **Für ein Sprachmodell sind Daten und Befehle derselbe Text.** Zero Trust aus Termin 8 heißt hier: Least Privilege für den Assistenten, keine Aktionen aus externen Inhalten, ausgehende Links und Aufrufe prüfen.
+
+![EchoLeak 2025](../Präsentationen/Termin-09/assets/echoleak-2025.png){fig-alt="E-Mail mit versteckten Anweisungen, Nutzerfrage, Copilot zieht E-Mail und interne Daten heran, Antwort trägt Daten nach außen" width="65%"}
+
+## Fehlerhafte Ausgaben: Air Canada 2024
+
+Der Chatbot von Air Canada teilte einem Kunden nach einem Trauerfall mit, der ermäßigte Tarif lasse sich nachträglich beantragen – falsch. Air Canada argumentierte, sie hafte nicht für Aussagen des Chatbots. Das Civil Resolution Tribunal in British Columbia wies das am 14. Februar 2024 zurück: Der Chatbot sei Teil der Website, das Unternehmen für alle Informationen dort verantwortlich (Moffatt v. Air Canada, 2024 BCCRT 149; 812,02 CAD). **Die Aussage der KI ist eine Aussage des Unternehmens.** Kein Angriff, aber ein Integritätsproblem mit Haftungsfolge.
+
+![Air Canada 2024](../Präsentationen/Termin-09/assets/air-canada-2024.png){fig-alt="Chatbot sagt falsch, Webseite sagt richtig, Tribunal: Air Canada haftet für alles auf der eigenen Website" width="65%"}
+
+## Wallet DoS und LLMjacking 2024
+
+Wallet DoS ist ein Angriff, bei dem übermäßige API-Nutzung das Guthaben eines Dienstanbieters aufbraucht – technischer und finanzieller Schaden. Gegenmaßnahmen: mandantenspezifische API-Schlüssel, Rate Limits und Monitoring pro Mandant, separate Budgetgrenzen pro Mandant.
+
+Die kriminelle Variante beschrieb Sysdig im Mai 2024 als **LLMjacking**: Angreifer kamen über eine ungepatchte Laravel-Schwachstelle (CVE-2021-3129) in eine Umgebung, lasen Cloud-Zugangsdaten aus, prüften den Zugriff auf zehn KI-Dienste und verkauften den Zugang offenbar über einen Reverse Proxy weiter. Nach einer Modellrechnung von Sysdig können so über 46.000 US-Dollar Modellkosten pro Tag entstehen. **Der Schaden kann die Rechnung sein.** Gegriffen hätten Patch-Management, Least Privilege für den Schlüssel der Webanwendung (vgl. Capital One in Termin 8) und Budget-Alarme.
+
+![LLMjacking 2024](../Präsentationen/Termin-09/assets/llmjacking-2024.png){fig-alt="Einstieg über Laravel-Schwachstelle, Cloud-Schlüssel ausgelesen, Modellzugang weiterverkauft; über 46.000 US-Dollar pro Tag" width="65%"}
 
 ## Reifegrad der KI-Governance
 
@@ -154,11 +192,30 @@ Die Zusammenfassungsfolie („Baby-Ansatz“) zeigt fünf Reifestufen: (1) Ad-ho
 
 Einsatzfelder: Predictive Maintenance, Anomalieerkennung, Qualitätskontrolle, Energie- und Prozessoptimierung. KI kann als Frühwarnsystem die Resilienz stärken, schafft aber neue Risiken: Modellfehler bei seltenen Szenarien, Daten-Poisoning, intransparente Black-Box-Modelle von Dritten, Abhängigkeit von Cloud und API-Budgets. Leitplanken: Human-in-the-Loop, Erklärbarkeit, Plausibilitätsprüfung gegen klassische Verfahren, Überwachung von Model Drift und **klare Trennung von Safety-Systemen** – KI darf Not-Aus und Safety-Logik weder ersetzen noch deaktivieren.
 
+## Was die Fälle zeigen
+
+| Fall | Glied der Kette | Lehre |
+|---|---|---|
+| Viasat/Enercon 2022 | OT-Fernzugang | Steuerung darf nicht am Weitverkehrsnetz hängen |
+| Tay 2016 | Daten | Wer aus ungeprüften Eingaben lernt, lässt Angreifer mittrainieren |
+| EchoLeak 2025 | Anwendung | Daten und Befehle sind für das Modell derselbe Text |
+| Air Canada 2024 | Ausgabe | Die Aussage der KI ist eine Aussage des Unternehmens |
+| LLMjacking 2024 | Schlüssel und Budget | Der Schaden kann die Rechnung sein |
+
+## Häufige Irrtümer
+
+| Irrtum | Gegenbeispiel |
+|---|---|
+| „Fällt die Verbindung aus, steht die Anlage.“ | Viasat/Enercon 2022: Fernüberwachung weg, Anlagen liefen weiter |
+| „In der OT patcht man wie in der IT.“ | Safety und Verfügbarkeit gehen vor; oft bleibt nur Abschottung |
+| „Ein Neustart behebt das KI-Problem.“ | Tay 2016: Das Modell hatte falsch gelernt, nur ein guter Stand hilft |
+| „Der Assistent sieht nur, was ich ihn frage.“ | EchoLeak 2025: Eine fremde E-Mail wird zur Anweisung |
+| „Für den Chatbot haften wir nicht.“ | Air Canada 2024: Der Chatbot ist Teil der Website |
+| „Solange der Dienst läuft, ist alles gut.“ | LLMjacking 2024: Der Dienst läuft – auf fremde Rechnung |
+
 # Übungen
 
-## Gandalf AI
-
-Versuchen Sie unter [gandalf.lakera.ai](https://gandalf.lakera.ai), einem Sprachmodell über mehrere Level hinweg ein geschütztes Passwort zu entlocken. Welche Abwehrmechanismen erkennen Sie? Was bedeutet das für Prompt-Poisoning und für die Resilienz von KI-Anwendungen?
+Die Übung Gandalf AI aus dem Wintersemester 2025/26 entfällt: Der Anbieter Lakera hat das Spiel eingestellt. Für die Vertiefung eignen sich die Fallstudien aus dem Skript.
 
 ## Fallstudien aus dem Skript (Auswahl)
 
@@ -182,12 +239,18 @@ Versuchen Sie unter [gandalf.lakera.ai](https://gandalf.lakera.ai), einem Sprach
 9. Nennen Sie Bedrohungen für KI-Systeme. Was ist Daten-Poisoning?
 10. Was ist Wallet DoS, und welche Gegenmaßnahmen gibt es?
 11. Warum ist Human-in-the-Loop ein zentrales Resilienzprinzip, und warum darf KI keine Safety-Systeme ersetzen?
+12. Warum liefen die Enercon-Windanlagen 2022 trotz Kommunikationsausfall weiter? Ordnen Sie den Fall ins Purdue-Modell ein.
+13. Was ist Prompt Injection, und warum ist die indirekte Variante (EchoLeak) besonders gefährlich? Welche Zero-Trust-Prinzipien helfen?
+14. Wer haftet für falsche Aussagen eines Chatbots (Air Canada), und was folgt daraus für die Resilienz?
+15. Erklären Sie LLMjacking als Form von Wallet DoS. Welche Maßnahmen hätten gegriffen?
 
 Für die Klausur gilt: Entscheidend ist nicht das Aufzählen von Maßnahmen, sondern Begründung, Einordnung und Abwägung von Zielkonflikten zwischen Safety, Security, Verfügbarkeit und Wirtschaftlichkeit.
 
 # Vor- und Nachbereitung
 
 Kontrollfragen zum Artikelentwurf KI-Resilienz: Welche besonderen Bedrohungen gibt es? Welche Prinzipien machen KI-Systeme resilienter? Wie sähe ein Fallbeispiel aus dem Gaming-Bereich aus (etwa Manipulation eines Anti-Cheat-Systems)? Was bedeutet es, KI-Modelle auf ethische Grundsätze auszurichten? Wie lassen sich die Prinzipien in realen Projekten anwenden?
+
+**Hausaufgabe:** Nehmen Sie einen KI-Assistenten, den Sie nutzen. Welche Daten liest er? Was darf er tun? Was passiert, wenn er ausfällt oder falsch antwortet?
 
 **Ausblick Termin 10:** Resilienz der Zukunft – Quantencomputing, autonome Systeme, Gesellschaft und Ethik.
 
@@ -199,4 +262,4 @@ Das NIST CSF 2.0 hat sechs statt fünf Kernfunktionen; NIST SP 800-82 trägt sei
 
 Das vollständige Vorlesungsskript zu dieser Sitzung steht unter [Skript 9](../skripte/Skript-09.html), auch als [PDF](../skripte/Skript-09.pdf) und [Word-Datei](../skripte/Skript-09.docx).
 
-`09 Sonderthemen/09_Sonderthemen.pdf`, `Skript 09 Sonderthemen OT und KI.pdf`, `KPMG_Klardenker_AI_Resilience_DRAFT HSM.pdf` (Artikelentwurf) und die Gastvortragsfolien (nicht übernommen).
+`09 Sonderthemen/09_Sonderthemen.pdf`, `Skript 09 Sonderthemen OT und KI.pdf`, `KPMG_Klardenker_AI_Resilience_DRAFT HSM.pdf` (Artikelentwurf) und die Gastvortragsfolien des Vorjahres (nicht übernommen).

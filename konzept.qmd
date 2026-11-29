@@ -39,7 +39,7 @@ Die Termine folgen den tatsächlich gehaltenen Sitzungen des Wintersemesters 202
 | [6](termine/06.html) | Rollen und Verantwortlichkeiten | CISO, SOC, CERT, DPO, BCM, IT Operations, Management; Eskalation, Meldepflichten, Konfliktlinien; Rollenmapping |
 | [7](termine/07.html) | Technische Resilienz I | Backup vs. Archiv vs. Redundanz, 3-2-1-1-0, Backup-Typen und -Architekturen, Disaster Recovery, Notfalltests; „Plan the Worst Day“ |
 | [8](termine/08.html) | Technische Resilienz II | Zero Trust, Microsegmentation, Cloud Resilience, Network Resilience, Zusammenspiel; Übungsblatt GameNova |
-| [9](termine/09.html) | Sonderthemen OT & KI | Gastvortrag OT-Security, IT/OT-Unterschiede, Purdue-Modell, OT-Maßnahmen, KI-Resilienz, Wallet DoS; Übung Gandalf |
+| [9](termine/09.html) | Sonderthemen OT & KI | 45 Min. Vorlesung (IT/OT-Unterschiede, Purdue-Modell, KI-Resilienz, Poisoning, Prompt Injection, Wallet DoS), danach Gastvortrag OT/ICS Security |
 | [10](termine/10.html) | Resilienz der Zukunft | Quantencomputing und Crypto Agility, autonome Systeme, Gesellschaft und Ethik; Rollenspiel „Resilienz im Jahr 2035“ |
 | [11](termine/11.html) | Klausur | 90 Minuten, Aufgabenbereiche A–G gemäß Probeklausur |
 
@@ -74,7 +74,7 @@ Jeder Termin enthält eine Gruppenübung. Die Unterlagen nennen folgende Formate
 | 6 | Wer macht was im Incident? | 4–5 Personen, 20 Minuten Gruppenarbeit und 15 Minuten Plenum |
 | 7 | Plan the Worst Day | Gruppen, 90 Minuten in drei Teilen |
 | 8 | Übungsblatt GameNova | 60–90 Minuten, 100 Punkte, Hilfsmittel erlaubt |
-| 9 | Gandalf AI; Fallstudien OT | Einzel- oder Partnerarbeit; Fallstudien aus dem Skript |
+| 9 | Fallfragen im Plenum; Fallstudien OT (Gandalf AI entfällt, Spiel eingestellt) | Plenum; Fallstudien aus dem Skript als Nachbereitung |
 | 10 | Resilienz im Jahr 2035 | Rollenspiel, 90 Minuten mit Plenum |
 
 Bewertungsmaßstab der Übungen ist nach den Unterlagen die Schärfe der Zuordnung und die Begründung, nicht die Menge der genannten Maßnahmen.

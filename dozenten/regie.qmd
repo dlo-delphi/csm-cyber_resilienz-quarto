@@ -478,9 +478,60 @@ Die Hausaufgabe (ein Gerät, das sich nicht mit MFA oder Agent schützen lässt 
 
 # Termin 9 – Sonderthemen
 
-Gastvortrag: Thomas Gronenwald, Partner, Head of Product & Production Security, KPMG. Im WS 2025/26 am 05.12.2025. Auf den Vorlesungsfolien steht die Schreibweise „Groenenwald“; der Foliensatz des Referenten verwendet „Gronenwald“. Die Vortragsfolien sind nicht Teil dieses Projekts.
+**Roter Faden:** Wie übertragen wir Resilienzprinzipien auf Systeme, die physische Prozesse steuern (OT) oder selbst Inhalte erzeugen (KI)? Die Sitzung hat zwei Teile: 45 Minuten Vorlesung, danach der Gastvortrag zu OT/ICS Security. Der OT-Teil der Vorlesung ist bewusst knapp (Begriffe, Dreiklang, Purdue-Modell), damit die Referentin direkt in die Praxis einsteigen kann. Der Schwerpunkt der Vorlesung liegt auf KI-Resilienz, entlang der Kette Daten → Modell → Anwendung → Werkzeuge.
 
-Lernziele der Fallstudien laut Skript: typische OT-Incident-Symptome erkennen, IT- und OT-Perspektiven unterscheiden, **Resilienz vor Forensik priorisieren**, Safety- und Security-Aspekte gemeinsam bewerten. Das Rollenspiel CISO vs. Produktionsleitung zielt auf Resilienzdenken statt Maximal-Security und auf tragfähige Kompromisse.
+**Fälle:** Viasat/Enercon 2022 (Einstieg, OT, Bezug Deutschland), Microsoft Tay 2016 (Poisoning), EchoLeak 2025 (Prompt Injection), Air Canada 2024 (Haftung für Ausgaben), LLMjacking 2024 (Wallet DoS). Keiner wiederholt sich aus früheren Terminen; Colonial Pipeline wird nur als Rückbezug genannt. Diagramme: `python assets/diagramme_termin09.py`; vorheriger Stand: `Präsentationen/Termin-09/mainold.qmd`.
+
+**Gastvortrag:** [Name der Referentin], [Funktion, Unternehmen] – Platzhalter auf den Folien „Agenda“ und „Gastvortrag“ und auf der Lernseite vor der Sitzung ausfüllen. Die Folien der Referentin sind nicht Teil dieses Projekts. Im WS 2025/26 sprach Thomas Gronenwald, Partner, Head of Product & Production Security, KPMG (05.12.2025; auf den damaligen Vorlesungsfolien „Groenenwald“).
+
+**Entfallen:** Übung Gandalf AI – Lakera hat das Spiel eingestellt (Stand November 2026). In 45 Minuten wäre sie ohnehin nicht unterzubringen.
+
+## Ablauf (Teil 1, 45 Minuten)
+
+| Block | Folien | Min. | Methode und Hinweis |
+|---|---|---|---|
+| Einstieg | Agenda, Rückblick, Lernziele | 3 | Hausaufgabe aus Termin 8: zwei Geräte ohne MFA nennen lassen |
+| Fall Viasat/Enercon | Einstieg: Viasat/Enercon 2022 | 5 | Warum Kommunikations- und nicht Stromausfall? |
+| OT kompakt | Was ist OT?, Safety – Security – Resilience | 5 | Tabelle nur überfliegen; Kernsatz Patch vs. Stillstand |
+| Architektur | Purdue-Modell, OT-Resilienz in fünf Punkten | 5 | Viasat ins Modell einordnen; Überleitung zum Gast |
+| KI-Kette | KI-Resilienz, Bedrohungen | 5 | Welche KI-Dienste nutzen Sie? |
+| Fall Tay | Tay 2016, Daten-Poisoning | 5 | Wo war die Angriffsfläche? |
+| Fall EchoLeak | EchoLeak 2025 | 5 | Was hätte Zero Trust gesagt? |
+| Fall Air Canada | Air Canada 2024 | 3 | Ist das ein Sicherheitsvorfall? |
+| Wallet DoS | Wallet DoS, LLMjacking 2024 | 5 | Welche Maßnahme aus Termin 8 hätte gegriffen? |
+| Abschluss | Prinzipien, Reifegrad, Was die Fälle zeigen, Kernpunkte | 4 | Reifegrad nur als Frage; Übergabe an den Gast |
+
+Summe 45 Minuten. **Bei Zeitnot:** Reifegrad der KI-Governance überspringen (−1), „Resilienz gegen Daten-Poisoning“ nur zeigen (−2), Bedrohungsfolie in einem Satz (−2), Synthesetabelle als Folie stehen lassen und nur eine Zeile besprechen (−1). Die Folie „Ausblick & Hausaufgabe“ nach dem Gastvortrag zeigen.
+
+## Fragen ans Plenum
+
+| Folie | Frage | Erwartete Antwort |
+|---|---|---|
+| Rückblick | Welches Gerät lässt sich nicht mit MFA schützen? | Drucker, Kamera, Gebäudeleittechnik, Maschine; gemeinsam: lange Lebensdauer, kein Patch, Herstellerzugang. Brücke: genau das ist OT. |
+| Einstieg Viasat | Warum Kommunikations- und kein Stromausfall? | Steuerung lokal (Level 0–2), über Satellit nur Fernüberwachung (Level 3/4). Anlagen regeln autonom weiter; Preis: Service vor Ort, Modems einzeln tauschen. |
+| Safety – Security – Resilience | Nennen Sie eine Security-Maßnahme, die die Safety gefährdet. | Virenscanner bremst Safety-Steuerung; Account-Lockout am Leitstand; ungetesteter Patch mit Neustart. |
+| KI-Resilienz | Welche KI-Dienste nutzen Sie – welche Daten sehen sie? | Copilot, ChatGPT, DeepL, Notiz-Apps; sie sehen E-Mails, Dokumente, Kalender – die Daten aus Termin 8. |
+| Tay | Wo war die Angriffsfläche? | Die Lerndaten: Jeder Nutzer war ungeprüfter Datenlieferant. Kein Zugang zum Rechenzentrum nötig. |
+| EchoLeak | Was hätte Zero Trust gesagt? | Assistent mit allen Rechten des Nutzers und Vertrauen in jeden Text. Besser: Least Privilege, externe Inhalte lösen keine Aktionen aus, ausgehende Links prüfen. |
+| Air Canada | Ist das ein Sicherheitsvorfall? | Kein Angriff, aber ein Integritätsproblem mit Haftungsfolge; Resilienzfragen: Wer prüft Ausgaben, wer korrigiert oder schaltet ab, wie schnell? |
+| LLMjacking | Welche Maßnahme aus Termin 8 hätte gegriffen? | Least Privilege für den Schlüssel der Webanwendung (vgl. Capital One), Patch-Management, Budget-Alarme. |
+
+## Fallstricke
+
+- **OT nicht vorwegnehmen:** Die Referentin bringt die OT-Praxisfälle. Triton, Stuxnet und Ransomware in Produktionsnetzen nur in einem Satz nennen.
+- **Viasat ist kein Angriff auf Windräder:** Ziel war nach Zuschreibung von EU, Großbritannien und USA die Ukraine; Enercon war Kollateralschaden. Die Anlagen selbst wurden nicht manipuliert.
+- **46.000 US-Dollar** sind eine Modellrechnung von Sysdig, kein gemeldeter Schaden.
+- **EchoLeak** wurde nach Microsoft nicht ausgenutzt; es ist eine Forschungsmeldung mit kritischer Bewertung.
+- **Air Canada** ist eine Entscheidung eines Bagatellgerichts in British Columbia (812,02 CAD); die Signalwirkung ist größer als die Rechtswirkung.
+- **Begriff:** „Prompt-Poisoning“ aus dem Vorjahr wird als Prompt Injection geführt (Glossar verweist).
+
+## Fallstudien aus dem Skript
+
+Lernziele der Fallstudien laut Skript: typische OT-Incident-Symptome erkennen, IT- und OT-Perspektiven unterscheiden, **Resilienz vor Forensik priorisieren**, Safety- und Security-Aspekte gemeinsam bewerten. Das Rollenspiel CISO vs. Produktionsleitung zielt auf Resilienzdenken statt Maximal-Security und auf tragfähige Kompromisse. Die Fallstudien (SCADA, Triton, Rollenspiel, Zone-Conduit-Modell, Wiederanlaufplan, KI in OT) bleiben im Skript und auf der Lernseite als Nachbereitung; in der Sitzung ist dafür keine Zeit.
+
+## Brücke
+
+Hausaufgabe: einen genutzten KI-Assistenten prüfen – welche Daten liest er, was darf er tun, was passiert bei Ausfall oder falscher Antwort? Termin 10 greift das bei autonomen Systemen auf: Wer weiß, was sein Assistent darf, kann über Autonomie mitreden.
 
 # Termin 10 – Resilienz der Zukunft
 

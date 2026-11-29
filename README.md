@@ -98,7 +98,7 @@ Musterlösung. Die Trennung erfolgt auf Dateiebene.
 
 ## Bewusst nicht übernommen
 
-- Die Folien des Gastvortrags (KPMG, Termin 9) sind Material des Referenten.
+- Die Folien des Gastvortrags (Termin 9) sind Material der Vortragenden und nicht Teil des Projekts.
 - Campusfotos, Vorlesungsübersicht als Bild, QR-Code und Buchcover aus den
   Originalfolien. Die inhaltlichen Bilder der Originalfolien sind wieder
   eingesetzt (siehe PRAESENTATIONSSTATUS.md).

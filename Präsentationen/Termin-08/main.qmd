@@ -461,7 +461,7 @@ Merksatz aus dem Skript: Resilienz ist Architektur, nicht Backup. Vertrauen wird
 
 ## Ausblick & Hausaufgabe
 
-**Nächste Sitzung:** Sonderthemen – OT-Resilienz mit Gastvortrag aus der Praxis, KI-Resilienz, Übung Gandalf AI
+**Nächste Sitzung:** Sonderthemen – OT- und KI-Resilienz, danach Gastvortrag zu OT/ICS Security aus der Praxis
 
 **Hausaufgabe:** Suchen Sie in Ihrem Umfeld ein Gerät oder System, das sich **nicht** mit MFA oder einem Agenten schützen lässt (Drucker, Kamera, Gebäudesteuerung, Maschine). Mit wem muss es wirklich kommunizieren – und wie würden Sie es abschotten?
 
