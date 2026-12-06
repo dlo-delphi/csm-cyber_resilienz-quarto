@@ -3,9 +3,9 @@ title: "Dozentenregie"
 subtitle: "Sprechernotizen und didaktische Hinweise aus den Unterlagen WS 2025/26"
 ---
 
-Nur für Lehrende. Die Hinweise zu Termin 1 und 6–10 stammen aus den Sprechernotizen des Foliensatzes zu Termin 1 und aus den didaktischen Abschnitten der Skripte; sie wurden nicht ergänzt.
+Nur für Lehrende. Die Hinweise zu Termin 1 stammen aus den Sprechernotizen des Foliensatzes zu Termin 1; sie wurden nicht ergänzt.
 
-Die Termine 2–7 sind auf die neue Folienstruktur umgestellt (reale Fälle, Sprechernotizen auf jeder Folie). Ihre Regie ergänzt die Sprechernotizen, statt sie zu wiederholen: Ablauf mit Zeitrichtwerten, Fragen ans Plenum mit erwarteten Antworten, Fallstricke bei den Fällen, Durchführung und Auswertung der Übung sowie die Brücke zum nächsten Termin. Die ausführlichen Notizen stehen in den Foliensätzen (`Präsentationen/Termin-NN/main.qmd`, Präsentatoransicht mit Taste S).
+Die Termine 2–10 sind auf die neue Folienstruktur umgestellt (reale Fälle, Sprechernotizen auf jeder Folie). Ihre Regie ergänzt die Sprechernotizen, statt sie zu wiederholen: Ablauf mit Zeitrichtwerten, Fragen ans Plenum mit erwarteten Antworten, Fallstricke bei den Fällen, Durchführung und Auswertung der Übung sowie die Brücke zum nächsten Termin. Die ausführlichen Notizen stehen in den Foliensätzen (`Präsentationen/Termin-NN/main.qmd`, Präsentatoransicht mit Taste S).
 
 **Zur Zeitplanung:** Die Dauer einer Sitzung ist in den Unterlagen nicht festgelegt. Die Zeitrichtwerte ergeben je Termin rund zwei Stunden; für eine 90-Minuten-Sitzung ist jeweils eine Kürzungsvariante angegeben.
 
@@ -535,6 +535,80 @@ Hausaufgabe: einen genutzten KI-Assistenten prüfen – welche Daten liest er, w
 
 # Termin 10 – Resilienz der Zukunft
 
-Moderation des Plenums entlang der Leitfragen: Wo widersprechen sich die Entscheidungen der Gruppen? Welche Konflikte waren nicht auflösbar? Wo kollidieren technische und gesellschaftliche Resilienz? Welche Entscheidungen fühlen sich legitim an, welche nicht? Optionaler Impuls: „Welche dieser Entscheidungen würdet ihr öffentlich vertreten wollen – und welche nicht?“
+**Roter Faden:** Was bedeutet Resilienz, wenn die Vergangenheit unsicher wird, Systeme schneller entscheiden als Menschen und niemand allein verantwortlich ist? Drei Blöcke mit je zwei Fällen: Zeit und Vertrauen (Woche vom 30. November 2026, ROCA/Estland 2017), Entscheidung und Autonomie (Knight Capital 2012, Boeing 737 MAX), Gesellschaft und Ethik (Toeslagenaffaire, Post Office Horizon). Die Synthesefolie und das Dreieck führen die Blöcke zusammen; danach die Abschlussübung „Resilienz im Jahr 2035“ (unverändert).
 
-Schlussgedanke der Lehrveranstaltung: „Resilienz ist keine Eigenschaft von Systemen. Sie ist eine Fähigkeit von Menschen, Organisationen und Gesellschaften.“
+**Fälle:** Keiner wiederholt sich aus früheren Terminen; Rückbezüge auf CrowdStrike (Termin 3), Target (Termin 6), Air Canada und Tay (Termin 9) nur als Stichwort. Diagramme: `python assets/diagramme_termin10.py`; vorheriger Stand: `Präsentationen/Termin-10/mainold.qmd`.
+
+**Aktualität:** Die Einstiegsfolie hat den Stand 6. Dezember 2026. Vor der Sitzung prüfen: neue Mitteilungen von NSA, BSI, NIST und den KI-Unternehmen, ob die gemeldeten Entdeckungen inzwischen öffentlich sind, und ob das BSI seine Fristen geändert hat. Bei größeren Änderungen die Einstiegsfolie, die Folie „Die Uhr läuft“ und Hinweis 12 in `quellen.qmd` anpassen.
+
+## Ablauf
+
+Wie in Termin 7 und 8 gibt es zwei Varianten, weil die Übung laut Übungsskript allein 90 Minuten braucht.
+
+**Variante A – Vorlesung mit Kurzübung (rund 120 Minuten):**
+
+| Block | Folien | Min. | Methode und Hinweis |
+|---|---|---|---|
+| Einstieg | Rückblick, Lernziele | 4 | Hausaufgabe aus Termin 9: zwei KI-Assistenten und ihre Rechte nennen lassen |
+| Fall Woche vom 30.11. | Einstieg | 8 | Notfall oder nicht? Handzeichen, dann zwei Begründungen |
+| Bruchlinien | Drei Bruchlinien | 3 | Dreieck nur zeigen, kommt am Ende wieder |
+| Zeit | Resilienz und Zeit, Harvest now | 6 | Welche Daten müssen in 20 Jahren noch geheim sein? |
+| Dringlichkeit | Wann wird es kritisch?, Die Uhr läuft | 8 | Mosca mit einem Beispiel aus dem Plenum durchrechnen |
+| Fall ROCA | ROCA und Estland 2017 | 7 | Was hatte Estland, was andere nicht hatten? |
+| Crypto Agility | Crypto Agility, Grenzen, Zwischenfazit | 8 | Checkliste: Inventar, Austausch, hybrid, Prioritäten |
+| Autonomie | Von Automatisierung zu Autonomie | 5 | SOAR und KI-Agent auf den Stufen einordnen |
+| Fall Knight | Knight Capital 2012 | 6 | Welche Leitplanke hätte gegriffen? |
+| Paradoxon | Das Resilienz-Paradoxon | 4 | operativ vs. epistemisch erklären |
+| Fall 737 MAX | Boeing 737 MAX | 6 | Was macht einen Override wirksam? |
+| Leitplanken | Leitplanken, Verantwortung, Zwischenfazit | 7 | Leitplanken den beiden Fällen zuordnen |
+| Gesellschaft | Resilienz ist nicht wertneutral | 4 | Stromausfall in Mainz: Wer zuerst? |
+| Fall Toeslagen | Toeslagenaffaire | 6 | War das System resilient? |
+| Fall Horizon | Post Office Horizon | 6 | Wer war verantwortlich? |
+| Ethik | Verantwortung, Ethik und Freiheit; Zwischenfazit | 4 | Widerspruchsweg als gesellschaftlicher Override |
+| Synthese | Was die Fälle zeigen, alles zusammen, Führungsaufgabe | 7 | Spalte „Lehre“ abdecken |
+| Kurzübung | Resilienz im Jahr 2035 | 20 | nur Aufgabe 2, drei Rollen (A, B, D), je 10 Minuten Gruppe, 10 Minuten Plenum |
+| Abschluss | Kernpunkte, Abschluss & Ausblick | 4 | Klausurhinweis, Dank |
+
+Summe rund 123 Minuten. **Kürzung auf 90 Minuten:** Drei Bruchlinien überspringen und mit der Einstiegsfrage überleiten (−3), „Resilienz und Zeit“ in einem Satz vor Harvest now (−4), „Grenzen der technischen Resilienz“ nur zeigen (−3), Resilienz-Paradoxon mit Knight zusammen erklären (−3), „Verantwortung im autonomen Betrieb“ überspringen und bei Horizon aufgreifen (−3), „Resilienz ist nicht wertneutral“ in einem Satz (−3), „Verantwortung, Ethik und Freiheit“ überspringen (−3), „Resilienz als Führungsaufgabe“ in einem Satz (−2), Kurzübung als Plenumsfrage zu Aufgabe 2 (−10).
+
+**Variante B – volle Übung:** Vorlesungsteil in rund 40 Minuten (Einstieg Woche vom 30.11. 6, Mosca und Fristen 6, ROCA 5, Knight 5, 737 MAX 5, Toeslagen und Horizon zusammen 8, Synthesetabelle 5; Grundlagenfolien zur Selbstlektüre im Skript), danach „Resilienz im Jahr 2035“ in voller Länge. Sinnvoll, wenn eine Doppelsitzung zur Verfügung steht – als Abschluss des Semesters die bessere Variante.
+
+## Fragen ans Plenum
+
+| Folie | Frage | Erwartete Antwort |
+|---|---|---|
+| Einstieg | Notfall oder nicht? Was tun Sie als CISO am Montag? | Kein Abschalten, aber Handeln unter Unsicherheit: Krypto-Inventar starten oder prüfen, langlebige Daten und Vertrauensanker identifizieren, Lieferanten nach PQC-Fähigkeit fragen, Geschäftsleitung informieren. Ein „Abwarten, bis klar ist, was gefunden wurde“ ist die schwächste Antwort. |
+| Wann wird es kritisch? | Personalakten 30 Jahre, Umstellung 10 Jahre – was folgt? | x + y = 40: Ein Bruch vor 2066 würde diese Daten gefährden. Wer heute abgreift, liest später mit. |
+| ROCA | Was hatte Estland, was andere nicht hatten? | Fernaktualisierung (seit 2016), mehrere Krypto-Bibliotheken im Chip, Sperren statt Widerrufen, Mobile-ID als zweiter Weg – also Crypto Agility und Diversität. |
+| Autonomie | Auf welcher Stufe steht ein SOAR-Playbook, auf welcher ein KI-Agent? | SOAR meist Freigabe oder Veto; Agenten mit Werkzeugen oft Veto oder Autonomie – häufig ohne bewusste Entscheidung. |
+| Knight | Welche Leitplanke hätte den Schaden begrenzt? | Harte Limits für Orders und Risiko, ein vorab erlaubter Kill Switch, Alarme mit Eigentümer, kontrolliertes Deployment mit Prüfung aller Server. |
+| 737 MAX | Was macht einen Override wirksam? | Menschen kennen die Automatik, erkennen ihr Fehlverhalten und können sie mit vertretbarem Aufwand stoppen; dazu unabhängige Eingaben statt eines Sensors. |
+| Toeslagen | War das System resilient? | Technisch ja (stabil, konsistent), gesellschaftlich nein (diskriminierend, intransparent, ohne wirksamen Widerspruch) – Resilienz ohne Legitimität ist instabil. |
+| Horizon | Wer war verantwortlich – Software, Hersteller oder Post? | Alle drei; die Post als Betreiberin und Anklägerin trägt die Hauptverantwortung. Das Problem ist die Verantwortungsdiffusion und der Automation Bias der Institution. |
+
+## Fallstricke
+
+- **Woche vom 30. November 2026:** Nicht „KI hat RSA geknackt“. Öffentlich ist nur: Die NSA nennt vertraulich gemeldete Entdeckungen, ohne Verfahren zu nennen; NSA, CISA und ONCD sehen keine unmittelbare, großflächige Bedrohung; die Anthropic-Papiere betreffen nach Anthropic und der Gutachtergruppe keine eingesetzten Systeme. Ob die Papiere der Anlass der NSA-Warnung sind, ist nicht bestätigt. Die Unterzeichnerliste der gemeinsamen Erklärung variiert je nach Fassung (acht Unternehmen, teils mit Meta).
+- **Neutralität:** Anthropic ist selbst KI-Anbieter und Mitunterzeichner. Den Fall als Beispiel für Entscheiden unter Unsicherheit nehmen, nicht als Produktwerbung oder Alarmismus.
+- **Mosca** ist eine Faustregel, keine Prognose; Gidneys Zahl ist eine Ressourcenschätzung unter Annahmen, kein Angriff. Heutige Quantenrechner sind weit davon entfernt.
+- **Fristen:** „Deprecated“ heißt bei NIST noch erlaubt mit Risikoabwägung. Die BSI-Fristen stehen seit 3. Dezember 2026 unter Vorbehalt. Die Angaben zur BSI-Leitlinie stammen aus Presseberichten.
+- **ROCA:** Kein Quantenfall, sondern ein Implementierungsfehler. Betroffen war eine Bibliothek in Chips eines deutschen Herstellers, verbaut in Produkten vieler Anbieter weltweit – sachlich als Lehrbeispiel für Crypto Agility behandeln. Ein Missbrauch ist nicht bekannt.
+- **Knight Capital:** Kein KI-Fall. Dass auf einem Server alter Code aktiv wurde, steht in der SEC-Anordnung; die Pressemitteilung nennt Verlust, Orders und fehlende Kontrollen.
+- **Boeing 737 MAX:** Sensibel (346 Tote). Keine Schuldzuweisung an die Besatzungen. Der Bericht des Repräsentantenhauses ist ein Mehrheitsbericht; die republikanischen Mitglieder trugen ihn nicht mit.
+- **Toeslagen:** „Tausende“ betroffene Eltern; spätere Zählungen der Entschädigungsstelle liegen deutlich höher – keine genaue Zahl nennen. Das Risikomodell war ein Baustein, nicht die alleinige Ursache.
+- **Horizon:** „Über 900 Verurteilungen“ nach gängiger Zählung; aufgehoben durch Gesetz bis September 2026 über 600 Personen in England und Wales, dazu Fälle in Schottland und Nordirland.
+- **Stufen der Autonomie:** Schematische Ergänzung, keine Norm. In der Klausur gelten die Begriffe aus dem Skript (Human in the Loop, Resilienz-Paradoxon).
+
+## Übung „Resilienz im Jahr 2035“
+
+**Durchführung:** Übungsskript aus dem Archiv, unverändert. Fünf Rollen (A Technik/Security, B Management, C Staat/Aufsicht, D Gesellschaft/Kundenvertretung, E Ethik/Recht), Gruppenphase 45–60 Minuten, Ergebnisdarstellung höchstens 5 Minuten je Gruppe, Plenum rund 30 Minuten. In Variante A nur Aufgabe 2 mit den Rollen A, B und D als Kurzübung.
+
+**Spickzettel aus den Fällen:** Die Signaturen im Archiv – sperren, austauschen, zweiter Weg wie in Estland 2017. Die autonomen Schutzsysteme – wer darf sie stoppen, gibt es einen Kill Switch (Knight) und einen Override, den die Leitwarte beherrscht (737 MAX)? Die regionalen Einschränkungen – nach welchen Kriterien, und wie können Betroffene widersprechen (Toeslagen)? Wem glauben wir, wenn Systeme und Menschen vor Ort Verschiedenes melden (Horizon)?
+
+**Erwartete Kernpunkte:** Rolle A: autonome Schutzsysteme auf „Veto“ zurückstufen, Archiv-Signaturen prüfen, betroffene Vertrauensanker sperren statt löschen. Rolle B: Versorgung vor Haftung, Entscheidung dokumentieren, Aufsicht früh informieren (Meldepflichten, Termin 6). Rolle C: Lagebild einfordern, Priorisierung kritischer Versorgung. Rolle D: Transparenz, nachvollziehbare Kriterien für die regionalen Einschränkungen, Ansprechpartner. Rolle E: keine dauerhafte automatisierte Einschränkung ohne menschliche Überprüfung und Widerspruchsweg. Die Konflikte zwischen A/B (Stabilität) und D/E (Legitimität) sind gewollt.
+
+**Auswertung:** Plenumsleitfragen aus dem Übungsskript: Wo widersprechen sich die Entscheidungen? Welche Konflikte waren nicht auflösbar? Wo kollidieren technische und gesellschaftliche Resilienz? Welche Entscheidungen fühlen sich legitim an, welche nicht? Optionaler Impuls: „Welche dieser Entscheidungen würdet ihr öffentlich vertreten wollen – und welche nicht?“
+
+## Brücke
+
+Zur Klausur: Leitfragen der Lernseiten 1–10, die Synthesetabellen „Was die Fälle zeigen“ und die Probeklausur. Schlussgedanke der Lehrveranstaltung: „Resilienz ist keine Eigenschaft von Systemen. Sie ist eine Fähigkeit von Menschen, Organisationen und Gesellschaften.“

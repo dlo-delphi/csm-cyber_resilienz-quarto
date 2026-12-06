@@ -2328,20 +2328,28 @@ a {color:#175b84;} .subtitle {color:#555;}
 <td>Manufacturing Execution System – Produktionsleitsystem zwischen OT und ERP</td>
 </tr>
 <tr class="odd">
+<td>ML-KEM / ML-DSA</td>
+<td>Module-Lattice-Based Key-Encapsulation Mechanism / Digital Signature Algorithm – Post-Quanten-Standards von NIST für Schlüsselaustausch und Signaturen (FIPS 203/204) (10)</td>
+</tr>
+<tr class="even">
 <td>MTBF</td>
 <td>Mean Time Between Failures – mittlere Zeit zwischen zwei Ausfällen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>MTTR</td>
 <td>Mean Time To Repair / Recover – durchschnittliche Wiederherstellungsdauer</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>OT</td>
 <td>Operational Technology – Technik zur Steuerung physischer Prozesse</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>PLC</td>
 <td>Programmable Logic Controller – Steuerungsrechner für Maschinen und Prozesse</td>
+</tr>
+<tr class="even">
+<td>PQC</td>
+<td>Post-Quantum Cryptography – Post-Quanten-Kryptografie (10)</td>
 </tr>
 <tr class="odd">
 <td>RPO</td>
@@ -2403,13 +2411,14 @@ a {color:#175b84;} .subtitle {color:#555;}
 <p><strong>3-2-1-1-0-Regel</strong> – Drei Kopien der Daten auf zwei Medientypen, eine davon außerhalb des Standorts, eine unveränderbar oder physisch getrennt, null Fehler im Restore-Test. „Außerhalb“ meint eine andere Schadensdomäne: anderes Netz, andere Konten, bei Cloud-Diensten eine andere Steuerungsebene (Fälle CloudNordic 2023, UniSuper 2024). (7)</p>
 <p><strong>Air-Gap</strong> – Trennung einer Sicherungskopie von der Produktion: physisch (ausgelagertes Band) oder logisch (zeitlich und technisch kontrollierter Zugang). Schützt gegen Löschung und Verschlüsselung über das Netz. (7)</p>
 <p><strong>Assume Breach</strong> – Grundannahme von Zero Trust: Angreifer sind bereits im System oder bald darin. Architektur und Betrieb werden auf Schadensbegrenzung ausgelegt, nicht allein auf Abwehr am Rand. (8)</p>
+<p><strong>Automation Bias</strong> – Neigung von Menschen und Organisationen, Ausgaben automatisierter Systeme mehr zu vertrauen als eigenen Beobachtungen oder den Aussagen Betroffener, auch wenn das System irrt (Fall Post Office Horizon). (10)</p>
 <p><strong>Availability Zone (AZ) / Multi-AZ-Deployment</strong> – Eine AZ ist ein physisch getrenntes, logisch verbundenes Rechenzentrumssegment einer Cloud-Region mit eigener Strom-, Kühlungs- und Netzversorgung. Beim Multi-AZ-Deployment läuft ein Dienst gleichzeitig in mehreren AZs; fällt eine Zone aus, übernehmen die anderen, etwa über Load Balancer und synchron gespiegelte Datenbanken. Resilienz entsteht erst durch diese tatsächliche Verteilung. Multi-AZ schützt gegen den Ausfall eines Standorts, nicht gegen die Störung einer ganzen Region (→ Multi-Region-Design). (3)</p>
 <p><strong>Backup (vs. Recovery)</strong> – Die existierende Kopie von Daten oder Systemzuständen. Resilienz entsteht nicht durch das Vorhandensein, sondern durch die Fähigkeit, innerhalb der RTO/RPO-Ziele wiederherzustellen. „Backup ohne Restore-Test“ ist Scheinsicherheit. (3, 4, 7)</p>
 <p><strong>BCM</strong> – Managementrahmen zur Sicherstellung kritischer Geschäftsprozesse während und nach Störungen. IT-Resilienz ist ein technischer Teilaspekt davon. (2, 3, 6)</p>
 <p><strong>Break-Glass-Account</strong> – Notfallkonto mit lokalem oder isoliertem Zugriff, das den Betrieb ermöglicht, wenn zentrale Identity-Provider ausgefallen oder kompromittiert sind. (3, 4)</p>
 <p><strong>Chaos Engineering</strong> – Systematisches Einbringen kontrollierter Störungen (Instanzausfall, Latenz, Region Down), um Fehlertoleranz und Wiederanlauffähigkeit zu prüfen. Ziel ist die Validierung, nicht die Störung. (3, 7)</p>
 <p><strong>Cloud-Region / Multi-Region-Design</strong> – Eine Region umfasst mehrere AZs. Multi-Region verteilt Workloads über Regionen und schützt gegen regionale Ausfälle – bei höherer Latenz, Komplexität und Kosten. (3, 4, 8)</p>
-<p><strong>Crypto Agility</strong> – Organisatorische und technische Fähigkeit, kryptografische Verfahren, Schlüssel und Vertrauensketten über die Zeit auszutauschen. (10)</p>
+<p><strong>Crypto Agility</strong> – Organisatorische und technische Fähigkeit, kryptografische Verfahren, Schlüssel und Vertrauensketten über die Zeit auszutauschen. Voraussetzungen sind ein Inventar der eingesetzten Kryptografie, austauschbare Komponenten und geübte Prozesse; resilient ist, wer wechseln kann, nicht wer das beste Verfahren hat (Fall ROCA/Estland 2017). (10)</p>
 <p><strong>DDoS</strong> – Erschöpfung von Ressourcen statt Zerstörung. Resilienz basiert auf kapazitiver Elastizität, Lastverteilung und kontrollierter Degradation. (4)</p>
 <p><strong>Degradationskurve</strong> – Darstellung der Systemleistung L(t) über die Zeit mit Normalbetrieb, Störung, degradiertem Zustand, Recovery und Zielzustand. Kenngrößen: Ausfalltiefe Δ und Wiederherstellungszeit tR. (2)</p>
 <p><strong>Diversität</strong> – Bewusster Einsatz unterschiedlicher Komponenten, Technologien oder Anbieter gegen gemeinsame Fehlerursachen (Common Mode Failures) und importierte Supply-Chain-Risiken. (1, 3, 4)</p>
@@ -2417,23 +2426,30 @@ a {color:#175b84;} .subtitle {color:#555;}
 <p><strong>Failover</strong> – Kontrollierter Wechsel auf eine alternative Ressource oder Umgebung. Resilienz entsteht erst durch getestete Umschaltpfade. (3, 4, 7)</p>
 <p><strong>FIDO2 / phishingresistente MFA</strong> – Anmeldeverfahren mit kryptografischem Schlüssel (etwa Hardwareschlüssel oder Passkey), der an die echte Domain gebunden ist. Anders als Einmalcodes lässt er sich auf einer gefälschten Seite nicht abgreifen und weiterleiten (Fall Twilio und Cloudflare 2022). (8)</p>
 <p><strong>Graceful Degradation</strong> – Kontrolliertes Herunterfahren der Leistung statt Totalausfall, etwa Warteschlange statt Fehlerseite. (3, 4)</p>
+<p><strong>Harvest now, decrypt later</strong> – Angriffsmuster, bei dem verschlüsselte Daten heute abgegriffen und gespeichert werden, um sie später zu entschlüsseln, sobald das Verfahren gebrochen ist. Grund, warum die Umstellung auf Post-Quanten-Kryptografie schon vor dem Bruch dringend ist. (10)</p>
 <p><strong>Hybrid-Architektur</strong> – Kombination aus On-Premises und Cloud. Erhöht sowohl den Gefährdungsraum als auch den Resilienzspielraum. (3)</p>
+<p><strong>Hybride Kryptografie</strong> – Kombination eines klassischen und eines Post-Quanten-Verfahrens, etwa beim Schlüsselaustausch. Bricht eines der beiden, schützt das andere; vom BSI empfohlen. Nicht zu verwechseln mit der Hybrid-Architektur. (10)</p>
 <p><strong>Immutable Backup</strong> – Backup, das nach Erstellung nicht verändert oder gelöscht werden kann (WORM). Wirksam erst mit Offsite-Lagerung und getesteter Recovery. (4, 7)</p>
+<p><strong>Kill Switch</strong> – Vorab festgelegte und erlaubte Möglichkeit, ein automatisiertes oder autonomes System sofort zu stoppen, ohne erst eine Entscheidung herbeiführen zu müssen (Fall Knight Capital 2012). (10)</p>
 <p><strong>Laterale Bewegung</strong> – Ausbreitung eines Angreifers vom ersten kompromittierten System zu weiteren Systemen im internen Netz, oft bis zum Verzeichnisdienst oder zum Backup. Microsegmentation und Tiering von Administratorkonten begrenzen sie (Fall Südwestfalen-IT 2023). (8)</p>
 <p><strong>Least Privilege</strong> – Jede Identität, auch eine Maschinen- oder Dienstidentität, erhält nur die Rechte, die sie für ihre Aufgabe braucht – granular und möglichst zeitlich begrenzt (Fall Capital One 2019). (8)</p>
 <p><strong>Mandat (des CISO)</strong> – Formale Ausstattung einer Rolle mit Verantwortung, Befugnis und Ressourcen sowie einem Berichtsweg zur Geschäftsleitung. Fehlt eine dieser Seiten, entsteht „Accountability without Authority“: Verantwortung ohne die Mittel, sie wahrzunehmen. (6)</p>
 <p><strong>Microsegmentation</strong> – Feingranulare, softwarebasierte Unterteilung in isolierte Sicherheitszonen bis auf Workload-Ebene; begrenzt laterale Bewegung. (8)</p>
+<p><strong>Mosca-Ungleichung</strong> – Faustregel für die Dringlichkeit der Post-Quanten-Umstellung: Ist die Schutzdauer der Daten (x) plus die Dauer der Umstellung (y) größer als die Zeit bis zum Bruch des Verfahrens (z), sind die Daten schon heute gefährdet. (10)</p>
 <p><strong>Out-of-Band-Management</strong> – Verwaltungszugang zu Netzkomponenten über einen eigenen, vom Datennetz unabhängigen Weg, damit Techniker die Geräte auch im Ausfall erreichen (Fall Rogers 2022). (8)</p>
 <p><strong>Policy Decision Point (PDP) / Policy Enforcement Point (PEP)</strong> – Logische Bausteine einer Zero-Trust-Architektur nach NIST SP 800-207: Der PDP entscheidet anhand von Identität, Gerät und Kontext über eine einzelne Anfrage, der PEP setzt die Entscheidung durch. (8)</p>
+<p><strong>Post-Quanten-Kryptografie (PQC)</strong> – Kryptografische Verfahren auf klassischen Rechnern, die auch Angriffen mit Quantencomputern standhalten sollen; erste Standards von NIST seit 2024 (ML-KEM, ML-DSA, SLH-DSA). Fristen: EU-Fahrplan und NIST IR 8547 bis 2030 bzw. 2035. (10)</p>
 <p><strong>Redundanz</strong> – Mehrfachvorhaltung kritischer Komponenten gegen den Ausfall einzelner Elemente. Wirkt gegen infrastrukturelle Ausfälle, nicht gegen logische Fehler oder Kompromittierung – und nur, wenn die redundanten Teile keine gemeinsame Abhängigkeit teilen, etwa Steuerungsebene, Identität oder Management (Fälle Google Paris 2023, Rogers 2022). (1, 3, 7, 8)</p>
 <p><strong>Reifegradmodell</strong> – Bewertet die geübte Wirksamkeit von Resilienzmaßnahmen vor dem Ereignis, nicht die Existenz von Plänen. (2, 5)</p>
 <p><strong>Resilienz</strong> – Fähigkeit eines Systems, trotz Störungen funktionsfähig zu bleiben, sich rasch zu erholen und sich anzupassen. (1)</p>
+<p><strong>Resilienz-Paradoxon (autonomer Systeme)</strong> – Autonomie erhöht Reaktionsgeschwindigkeit, Skalierbarkeit und Konsistenz (operative Resilienz) und senkt zugleich Transparenz, Nachvollziehbarkeit und menschliche Kontrolle (epistemische Resilienz). (10)</p>
 <p><strong>Resilienzzyklus</strong> – Detection → Response → Recovery → Adapt; wiederkehrender Prozess, mit dem eine Organisation Störungen erkennt, bewältigt und daraus lernt. (5)</p>
 <p><strong>Restore-Test</strong> – Nachweis, dass sich Daten aus einer Sicherung tatsächlich zurückspielen lassen. Misst nur einen Teil der RTO; Entscheidung, Bereinigung, Infrastruktur und Abnahme kommen hinzu. (7)</p>
 <p><strong>Shared Responsibility Model</strong> – Der Cloud-Anbieter sichert die Infrastruktur; Daten, IAM-Konfiguration, Backups und Zugänge verantwortet der Kunde. (7, 8)</p>
 <p><strong>Single Point of Failure (SPOF)</strong> – Einzelne Komponente, deren Ausfall den gesamten Dienst unterbricht: ein Gerät, eine Leitung, ein Rechenzentrum, aber auch eine Konfiguration, eine Datenbank der Steuerungsebene oder ein Administratorkonto. (8)</p>
 <p><strong>Steuerungsebene (Control Plane)</strong> – Verwaltungsschicht, über die Ressourcen angelegt, geändert und gelöscht werden, etwa die Konsole eines Cloud-Anbieters oder die zentrale Serververwaltung. Eine Kopie, die über dieselbe Steuerungsebene gelöscht werden kann wie das Original, ist Redundanz, kein Backup (Fall UniSuper 2024). Auch mehrere Zonen einer Cloud-Region fallen gemeinsam aus, wenn ihre Steuerungsebene nicht unabhängig verteilt ist (Fall Google Paris 2023). (7, 8)</p>
 <p><strong>Threat-to-Resilience-Mapping</strong> – Bedrohungen werden nicht mit Präventionsmaßnahmen, sondern mit Resilienzfähigkeiten beantwortet. Ziel ist die Minimierung des Effekts. (4)</p>
+<p><strong>Verantwortungsdiffusion</strong> – Verteilung von Verantwortung über viele Beteiligte (Entwickler, Betreiber, Anbieter, Aufsicht), bis sich im Ernstfall niemand zuständig fühlt (Fälle Boeing 737 MAX, Post Office Horizon). (10)</p>
 <p><strong>Wiederanlaufreihenfolge</strong> – Reihenfolge, in der Systeme nach einem Ausfall wiederhergestellt werden; sie folgt den technischen Abhängigkeiten (Infrastruktur, Identität und Namensdienste, Datenbanken, Anwendungen, Öffnung für Nutzer), nicht der Sichtbarkeit der Dienste (Fall Universität Gießen 2019). (7)</p>
 <p><strong>Zero Trust</strong> – Sicherheits- und Resilienzkonzept ohne implizites Vertrauen: Jeder Zugriff wird explizit, kontextabhängig und fortlaufend autorisiert. (4, 8)</p>
 </section>
@@ -2448,7 +2464,7 @@ a {color:#175b84;} .subtitle {color:#555;}
 <p><strong>Defense-in-Depth</strong> – Kombination mehrerer Schutzschichten. (9)</p>
 <p><strong>Engineering-Workstation</strong> – Arbeitsplatz zur Programmierung von PLCs und SCADA; kritischer Angriffspunkt. (9)</p>
 <p><strong>HAZOP</strong> – Hazard and Operability Study; systematische Gefahrenanalyse technischer Prozesse. (9)</p>
-<p><strong>Human-in-the-Loop</strong> – Der Mensch überwacht oder gibt kritische Entscheidungen frei, insbesondere bei KI-Systemen. (9, 10)</p>
+<p><strong>Human-in-the-Loop</strong> – Der Mensch überwacht oder gibt kritische Entscheidungen frei, insbesondere bei KI-Systemen. Abgestuft: Human in the Loop (Freigabe vor dem Handeln), Human on the Loop (System handelt, Mensch kann stoppen), Human out of the Loop (keine Eingriffsmöglichkeit). Ein Override wirkt nur, wenn Menschen die Automatik kennen und beherrschen (Fall Boeing 737 MAX). (9, 10)</p>
 <p><strong>IT/OT-Konvergenz</strong> – Zusammenwachsen von IT- und OT-Systemen durch Cloud, IIoT und gemeinsame Netze. (9)</p>
 <p><strong>KI-Agent</strong> – KI-Anwendung, die nicht nur antwortet, sondern selbst Werkzeuge aufruft und Aktionen in Systemen ausführt; braucht Least Privilege wie jede andere Identität. (9)</p>
 <p><strong>Legacy-System</strong> – Altes, oft nicht mehr aktualisierbares System mit langem Lebenszyklus. (9)</p>

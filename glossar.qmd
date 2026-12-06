@@ -48,10 +48,12 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 | ISB | Informationssicherheitsbeauftragte Person – koordiniert das Sicherheitsmanagement, im öffentlichen Sektor und an Hochschulen häufig statt eines CISO (6) |
 | KRITIS | Kritische Infrastrukturen (Energie, Wasser, Gesundheit, Finanzen u. a.) |
 | MES | Manufacturing Execution System – Produktionsleitsystem zwischen OT und ERP |
+| ML-KEM / ML-DSA | Module-Lattice-Based Key-Encapsulation Mechanism / Digital Signature Algorithm – Post-Quanten-Standards von NIST für Schlüsselaustausch und Signaturen (FIPS 203/204) (10) |
 | MTBF | Mean Time Between Failures – mittlere Zeit zwischen zwei Ausfällen |
 | MTTR | Mean Time To Repair / Recover – durchschnittliche Wiederherstellungsdauer |
 | OT | Operational Technology – Technik zur Steuerung physischer Prozesse |
 | PLC | Programmable Logic Controller – Steuerungsrechner für Maschinen und Prozesse |
+| PQC | Post-Quantum Cryptography – Post-Quanten-Kryptografie (10) |
 | RPO | Recovery Point Objective – maximal tolerierter Datenverlust in Zeit |
 | RTO | Recovery Time Objective – maximal tolerierte Wiederherstellungsdauer |
 | SCADA | Supervisory Control and Data Acquisition – Überwachung und Steuerung industrieller Prozesse |
@@ -74,6 +76,8 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 
 **Assume Breach** – Grundannahme von Zero Trust: Angreifer sind bereits im System oder bald darin. Architektur und Betrieb werden auf Schadensbegrenzung ausgelegt, nicht allein auf Abwehr am Rand. (8)
 
+**Automation Bias** – Neigung von Menschen und Organisationen, Ausgaben automatisierter Systeme mehr zu vertrauen als eigenen Beobachtungen oder den Aussagen Betroffener, auch wenn das System irrt (Fall Post Office Horizon). (10)
+
 **Availability Zone (AZ) / Multi-AZ-Deployment** – Eine AZ ist ein physisch getrenntes, logisch verbundenes Rechenzentrumssegment einer Cloud-Region mit eigener Strom-, Kühlungs- und Netzversorgung. Beim Multi-AZ-Deployment läuft ein Dienst gleichzeitig in mehreren AZs; fällt eine Zone aus, übernehmen die anderen, etwa über Load Balancer und synchron gespiegelte Datenbanken. Resilienz entsteht erst durch diese tatsächliche Verteilung. Multi-AZ schützt gegen den Ausfall eines Standorts, nicht gegen die Störung einer ganzen Region (→ Multi-Region-Design). (3)
 
 **Backup (vs. Recovery)** – Die existierende Kopie von Daten oder Systemzuständen. Resilienz entsteht nicht durch das Vorhandensein, sondern durch die Fähigkeit, innerhalb der RTO/RPO-Ziele wiederherzustellen. „Backup ohne Restore-Test“ ist Scheinsicherheit. (3, 4, 7)
@@ -86,7 +90,7 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 
 **Cloud-Region / Multi-Region-Design** – Eine Region umfasst mehrere AZs. Multi-Region verteilt Workloads über Regionen und schützt gegen regionale Ausfälle – bei höherer Latenz, Komplexität und Kosten. (3, 4, 8)
 
-**Crypto Agility** – Organisatorische und technische Fähigkeit, kryptografische Verfahren, Schlüssel und Vertrauensketten über die Zeit auszutauschen. (10)
+**Crypto Agility** – Organisatorische und technische Fähigkeit, kryptografische Verfahren, Schlüssel und Vertrauensketten über die Zeit auszutauschen. Voraussetzungen sind ein Inventar der eingesetzten Kryptografie, austauschbare Komponenten und geübte Prozesse; resilient ist, wer wechseln kann, nicht wer das beste Verfahren hat (Fall ROCA/Estland 2017). (10)
 
 **DDoS** – Erschöpfung von Ressourcen statt Zerstörung. Resilienz basiert auf kapazitiver Elastizität, Lastverteilung und kontrollierter Degradation. (4)
 
@@ -102,9 +106,15 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 
 **Graceful Degradation** – Kontrolliertes Herunterfahren der Leistung statt Totalausfall, etwa Warteschlange statt Fehlerseite. (3, 4)
 
+**Harvest now, decrypt later** – Angriffsmuster, bei dem verschlüsselte Daten heute abgegriffen und gespeichert werden, um sie später zu entschlüsseln, sobald das Verfahren gebrochen ist. Grund, warum die Umstellung auf Post-Quanten-Kryptografie schon vor dem Bruch dringend ist. (10)
+
 **Hybrid-Architektur** – Kombination aus On-Premises und Cloud. Erhöht sowohl den Gefährdungsraum als auch den Resilienzspielraum. (3)
 
+**Hybride Kryptografie** – Kombination eines klassischen und eines Post-Quanten-Verfahrens, etwa beim Schlüsselaustausch. Bricht eines der beiden, schützt das andere; vom BSI empfohlen. Nicht zu verwechseln mit der Hybrid-Architektur. (10)
+
 **Immutable Backup** – Backup, das nach Erstellung nicht verändert oder gelöscht werden kann (WORM). Wirksam erst mit Offsite-Lagerung und getesteter Recovery. (4, 7)
+
+**Kill Switch** – Vorab festgelegte und erlaubte Möglichkeit, ein automatisiertes oder autonomes System sofort zu stoppen, ohne erst eine Entscheidung herbeiführen zu müssen (Fall Knight Capital 2012). (10)
 
 **Laterale Bewegung** – Ausbreitung eines Angreifers vom ersten kompromittierten System zu weiteren Systemen im internen Netz, oft bis zum Verzeichnisdienst oder zum Backup. Microsegmentation und Tiering von Administratorkonten begrenzen sie (Fall Südwestfalen-IT 2023). (8)
 
@@ -114,15 +124,21 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 
 **Microsegmentation** – Feingranulare, softwarebasierte Unterteilung in isolierte Sicherheitszonen bis auf Workload-Ebene; begrenzt laterale Bewegung. (8)
 
+**Mosca-Ungleichung** – Faustregel für die Dringlichkeit der Post-Quanten-Umstellung: Ist die Schutzdauer der Daten (x) plus die Dauer der Umstellung (y) größer als die Zeit bis zum Bruch des Verfahrens (z), sind die Daten schon heute gefährdet. (10)
+
 **Out-of-Band-Management** – Verwaltungszugang zu Netzkomponenten über einen eigenen, vom Datennetz unabhängigen Weg, damit Techniker die Geräte auch im Ausfall erreichen (Fall Rogers 2022). (8)
 
 **Policy Decision Point (PDP) / Policy Enforcement Point (PEP)** – Logische Bausteine einer Zero-Trust-Architektur nach NIST SP 800-207: Der PDP entscheidet anhand von Identität, Gerät und Kontext über eine einzelne Anfrage, der PEP setzt die Entscheidung durch. (8)
+
+**Post-Quanten-Kryptografie (PQC)** – Kryptografische Verfahren auf klassischen Rechnern, die auch Angriffen mit Quantencomputern standhalten sollen; erste Standards von NIST seit 2024 (ML-KEM, ML-DSA, SLH-DSA). Fristen: EU-Fahrplan und NIST IR 8547 bis 2030 bzw. 2035. (10)
 
 **Redundanz** – Mehrfachvorhaltung kritischer Komponenten gegen den Ausfall einzelner Elemente. Wirkt gegen infrastrukturelle Ausfälle, nicht gegen logische Fehler oder Kompromittierung – und nur, wenn die redundanten Teile keine gemeinsame Abhängigkeit teilen, etwa Steuerungsebene, Identität oder Management (Fälle Google Paris 2023, Rogers 2022). (1, 3, 7, 8)
 
 **Reifegradmodell** – Bewertet die geübte Wirksamkeit von Resilienzmaßnahmen vor dem Ereignis, nicht die Existenz von Plänen. (2, 5)
 
 **Resilienz** – Fähigkeit eines Systems, trotz Störungen funktionsfähig zu bleiben, sich rasch zu erholen und sich anzupassen. (1)
+
+**Resilienz-Paradoxon (autonomer Systeme)** – Autonomie erhöht Reaktionsgeschwindigkeit, Skalierbarkeit und Konsistenz (operative Resilienz) und senkt zugleich Transparenz, Nachvollziehbarkeit und menschliche Kontrolle (epistemische Resilienz). (10)
 
 **Resilienzzyklus** – Detection → Response → Recovery → Adapt; wiederkehrender Prozess, mit dem eine Organisation Störungen erkennt, bewältigt und daraus lernt. (5)
 
@@ -135,6 +151,8 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 **Steuerungsebene (Control Plane)** – Verwaltungsschicht, über die Ressourcen angelegt, geändert und gelöscht werden, etwa die Konsole eines Cloud-Anbieters oder die zentrale Serververwaltung. Eine Kopie, die über dieselbe Steuerungsebene gelöscht werden kann wie das Original, ist Redundanz, kein Backup (Fall UniSuper 2024). Auch mehrere Zonen einer Cloud-Region fallen gemeinsam aus, wenn ihre Steuerungsebene nicht unabhängig verteilt ist (Fall Google Paris 2023). (7, 8)
 
 **Threat-to-Resilience-Mapping** – Bedrohungen werden nicht mit Präventionsmaßnahmen, sondern mit Resilienzfähigkeiten beantwortet. Ziel ist die Minimierung des Effekts. (4)
+
+**Verantwortungsdiffusion** – Verteilung von Verantwortung über viele Beteiligte (Entwickler, Betreiber, Anbieter, Aufsicht), bis sich im Ernstfall niemand zuständig fühlt (Fälle Boeing 737 MAX, Post Office Horizon). (10)
 
 **Wiederanlaufreihenfolge** – Reihenfolge, in der Systeme nach einem Ausfall wiederhergestellt werden; sie folgt den technischen Abhängigkeiten (Infrastruktur, Identität und Namensdienste, Datenbanken, Anwendungen, Öffnung für Nutzer), nicht der Sichtbarkeit der Dienste (Fall Universität Gießen 2019). (7)
 
@@ -160,7 +178,7 @@ Das Glossar führt die Glossare der Sitzungen 3 und 4 sowie das OT- und KI-Gloss
 
 **HAZOP** – Hazard and Operability Study; systematische Gefahrenanalyse technischer Prozesse. (9)
 
-**Human-in-the-Loop** – Der Mensch überwacht oder gibt kritische Entscheidungen frei, insbesondere bei KI-Systemen. (9, 10)
+**Human-in-the-Loop** – Der Mensch überwacht oder gibt kritische Entscheidungen frei, insbesondere bei KI-Systemen. Abgestuft: Human in the Loop (Freigabe vor dem Handeln), Human on the Loop (System handelt, Mensch kann stoppen), Human out of the Loop (keine Eingriffsmöglichkeit). Ein Override wirkt nur, wenn Menschen die Automatik kennen und beherrschen (Fall Boeing 737 MAX). (9, 10)
 
 **IT/OT-Konvergenz** – Zusammenwachsen von IT- und OT-Systemen durch Cloud, IIoT und gemeinsame Netze. (9)
 
