@@ -58,6 +58,18 @@ Die Sitzung gliedert sich in vier inhaltliche Blöcke:
 
 Die anschließende Übung vertieft diese Aspekte anhand eines zukunftsnahen Szenarios.
 
+::: {.callout-tip title="Ergänzung zur Vorlesung: Die Woche vom 30. November 2026"}
+Wie schnell sich die Annahmen dieser Sitzung ändern können, zeigte die Woche vor dem Termin im Wintersemester 2026/27 (Stand 6. Dezember 2026). Am 30. November veröffentlichte Anthropic vier theoretische Papiere zu Gitter-Kryptografie, deren zentrales Ergebnis unveröffentlichte KI-Modelle gefunden hatten: einen Quantenalgorithmus für bestimmte Gitterprobleme, auf denen die neuen Standards ML-KEM und ML-DSA beruhen. Nach Anthropic und einer Gruppe unabhängiger Kryptografen (Cryptography Incident Review Group) betrifft er eingesetzte Systeme nicht; der Aufwand sei „galaktisch“.
+
+Am 2. Dezember forderte die US-amerikanische NSA die Betreiber nationaler Sicherheitssysteme auf, die Umstellung auf Post-Quanten-Kryptografie sofort zu beschleunigen. Als Anlass nannte sie Entdeckungen, die führende KI-Unternehmen der Regierung vertraulich gemeldet hatten und die die Sicherheit einiger heute genutzter kryptografischer Systeme beträfen; welche Verfahren, blieb offen. Am selben Tag erklärten NSA, CISA und das Office of the National Cyber Director gemeinsam, die Fortschritte stellten keine unmittelbare und großflächige Bedrohung dar. Acht große Technologieunternehmen unterstützten den Aufruf. Das BSI sah am 3. Dezember ebenfalls keine unmittelbare Gefährdung, riet aber zum zügigen Umstieg und stellte seine eigenen Fristen unter Vorbehalt. Am 5. Dezember kündigten Anthropic und OpenAI an, ihre eigene Umstellung auf das erste Halbjahr 2027 vorzuziehen.
+
+Für die Resilienz ist der Fall lehrreich, weil die Signale widersprüchlich sind: „sofort“ und „keine akute Gefahr“ zugleich. Organisationen müssen entscheiden, bevor sie alles wissen. Und die Bedrohung für Kryptografie muss nicht von Quantencomputern ausgehen.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Die Woche vom 30. November 2026](../Präsentationen/Termin-10/assets/woche-30-november-2026.png){fig-alt="Zeitleiste vom 30. November bis 5. Dezember 2026 mit den Mitteilungen von Anthropic, NSA, BSI sowie Anthropic und OpenAI" width="70%"}
+
 # Kapitel 2: Resilienz und Zeit – Quantencomputing als Paradigmenwechsel
 
 ## 2.1 Zeit als implizite Annahme in Resilienzmodellen
@@ -94,6 +106,10 @@ Ein zentrales Angriffsszenario ist dabei das sogenannte **„Harvest now, decryp
 
 Daten werden heute abgegriffen und gespeichert, obwohl sie aktuell nicht entschlüsselt werden können. Die eigentliche Kompromittierung erfolgt erst in der Zukunft, sobald geeignete Rechenkapazitäten oder Algorithmen verfügbar sind.
 
+::: {.callout-note title="Hinweis zur Aktualität"}
+Seit der Erstellung des Skripts sind die ersten Post-Quanten-Standards von NIST veröffentlicht (August 2024), der EU-Fahrplan (Juni 2025) und NIST IR 8547 (Oktober 2026) setzen Fristen bis 2030 und 2035. Im Dezember 2026 haben NSA und BSI zur beschleunigten Umstellung aufgerufen, weil auch Fortschritte der KI kryptografische Verfahren gefährden können. Siehe [Quellen, Hinweis 12](../quellen.html#hinweise-zur-aktualität).
+:::
+
 ## 2.3 Quantencomputing als Resilienzproblem
 
 Aus Sicht der Resilienz ist Quantencomputing **kein klassisches Präventionsproblem**. Der eigentliche Schaden entsteht nicht zum Zeitpunkt des Angriffs, sondern zeitlich verzögert – oft Jahre oder Jahrzehnte später.
@@ -109,6 +125,18 @@ Betroffen sind insbesondere:
 - **Vertrauensketten** über Organisations- und Systemgrenzen hinweg.
 
 Der zeitlich verzögerte Schaden widerspricht der Logik vieler bestehender Resilienzmodelle, die auf **frühe Erkennung und schnelle Reaktion** fokussiert sind.
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: Wie dringend ist die Umstellung? Mosca-Ungleichung und Fristen"}
+Michele Mosca hat eine einfache Faustregel formuliert [@mosca2018]: Sei x die Zeit, die Daten geschützt bleiben müssen, y die Dauer der Umstellung und z die Zeit, bis ein Verfahren gebrochen ist. Gilt x + y > z, sind die Daten schon heute gefährdet, weil Angreifer sie jetzt abgreifen und später entschlüsseln können („Harvest now, decrypt later“). NIST weist darauf hin, dass frühere kryptografische Umstellungen 10 bis 20 Jahre gedauert haben. z ist unbekannt und schrumpft: 2019 schätzten Gidney und Ekerå, dass RSA-2048 mit rund 20 Millionen fehleranfälligen Qubits zu brechen sei; 2025 senkte Gidney die Schätzung [@gidney2025] auf weniger als eine Million Qubits bei einer Laufzeit unter einer Woche. Heutige Quantenrechner sind davon weit entfernt.
+
+Die Fristen sind inzwischen festgelegt: NIST hat im August 2024 die ersten Post-Quanten-Standards veröffentlicht (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA). Der EU-Fahrplan vom Juni 2025 [@eupqcroadmap] erwartet, dass alle Mitgliedstaaten bis Ende 2026 mit der Umstellung begonnen haben, Hochrisiko-Anwendungen bis Ende 2030 umgestellt sind und bis 2035 so viele Systeme wie möglich. NIST IR 8547 (final seit 27. Oktober 2026) [@nistir8547] erklärt RSA und Verfahren auf elliptischen Kurven nach 2030 für „deprecated“ und nach 2035 für unzulässig. Die nationale Leitlinie des BSI sieht vor, dass klassische asymmetrische Verfahren ab Ende 2031 nur noch hybrid, also zusammen mit einem Post-Quanten-Verfahren, eingesetzt werden; im Dezember 2026 stellte das BSI diese Fristen unter Vorbehalt.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Mosca-Ungleichung: x + y > z](../Präsentationen/Termin-10/assets/mosca-ungleichung.png){fig-alt="Balken: Migrationsdauer plus Schutzdauer reichen über die Zeit bis zum Bruch hinaus" width="70%"}
+
+![Fristen für die Umstellung auf Post-Quanten-Kryptografie](../Präsentationen/Termin-10/assets/pqc-fristen.png){fig-alt="Zeitleiste 2024 bis 2035 mit NIST-Standards und Fristen von NIST, EU und BSI" width="70%"}
 
 ## 2.4 Verzögerter Vertrauensverlust als Resilienzbruch
 
@@ -141,6 +169,18 @@ Zentrale Aspekte von Crypto Agility sind:
 - langfristige Governance statt punktueller Umstellung.
 
 Crypto Agility ist damit weniger eine technische Maßnahme als eine **Resilienzfähigkeit**, die sich über Architektur, Prozesse und Verantwortlichkeiten erstreckt.
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: ROCA und Estland 2017"}
+Dass Kryptografie auch ohne Quantencomputer kurzfristig brechen kann, zeigte im Herbst 2017 die Schwachstelle ROCA (CVE-2017-15361). Forscher der Masaryk-Universität fanden einen Fehler in der RSA-Schlüsselerzeugung einer weit verbreiteten Chip-Bibliothek des Herstellers Infineon: Aus dem öffentlichen Schlüssel ließ sich der private berechnen. Betroffen waren Smartcards und TPM-Chips weltweit, darunter rund 760.000 estnische Ausweise, die zwischen Oktober 2014 und Oktober 2017 ausgegeben worden waren. Der estnische Ausweis dient bei rund 5.000 öffentlichen und privaten Diensten zur Anmeldung und Signatur.
+
+Estland sperrte die Zertifikate der betroffenen Karten am 3. November 2017. Weil das Land seit 2016 eine Fernaktualisierung der Zertifikate aufgebaut hatte, konnten Bürgerinnen und Bürger ihre Karten am eigenen Rechner auf neue Schlüssel mit elliptischen Kurven umstellen; bis zum 8. Dezember waren rund 330.000 Karten erneuert. Ein Missbrauch ist nicht bekannt. Die estnische Behörde RIA hob später hervor, dass mehrere Krypto-Bibliotheken im Chip, das Sperren statt Widerrufen der Zertifikate und Mobile-ID als zweiter Weg den Schaden begrenzten – und dass nicht die regulären Meldewege, sondern externe Forscher gewarnt hatten.
+
+ROCA ist ein Lehrbeispiel für Crypto Agility: Resilient war nicht, wer das beste Verfahren hatte, sondern wer es austauschen konnte.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![ROCA und Estland 2017](../Präsentationen/Termin-10/assets/roca-estland-2017.png){fig-alt="Schwachstelle in der Schlüsselerzeugung, Estland sperrt 760.000 Zertifikate, Fernaktualisierung auf elliptische Kurven" width="70%"}
 
 ## 2.6 Zwischenfazit: Resilienz über Zeit denken
 
@@ -179,6 +219,14 @@ Beispiele hierfür sind:
 - adaptive Sicherheitsmechanismen.
 
 Der Übergang von Automatisierung zu Autonomie markiert einen **qualitativen Sprung**, der für die Resilienzbewertung entscheidend ist.
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: Stufen der Autonomie"}
+Zur Einordnung hilft eine einfache Stufung, die keine Norm ist: (1) Regel – das System führt feste Regeln aus, etwa Failover oder Alarm; (2) Empfehlung – das System schlägt vor, der Mensch entscheidet; (3) Freigabe – das System handelt erst nach menschlicher Freigabe („Human in the Loop“); (4) Veto – das System handelt, der Mensch überwacht und kann stoppen („Human on the Loop“); (5) Autonomie – das System handelt allein („Human out of the Loop“). Mit jeder Stufe steigen Geschwindigkeit und Skalierung, und es sinken Eingriffsmöglichkeit und Nachvollziehbarkeit. Für die Resilienz kommt es darauf an, bewusst festzulegen, auf welcher Stufe welche Entscheidung liegt.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Von der Regel zur Autonomie](../Präsentationen/Termin-10/assets/autonomie-stufen.png){fig-alt="Fünf Stufen von Regel bis Autonomie; Geschwindigkeit steigt, Eingriffsmöglichkeit sinkt" width="70%"}
 
 ## 3.2 Autonome Systeme als Resilienzverstärker
 
@@ -230,6 +278,16 @@ Dies führt zu neuen Fragestellungen:
 
 - Wann ist menschliches Zögern Teil der Resilienz?
 
+::: {.callout-tip title="Ergänzung zur Vorlesung: Knight Capital 2012"}
+Am 1. August 2012 nahm der US-Wertpapierhändler Knight Capital eine neue Version seiner automatischen Orderweiterleitung in Betrieb. Nach der Anordnung der US-Börsenaufsicht SEC war das Update auf einem von acht Servern nicht installiert worden; dort wurde durch ein wiederverwendetes Steuerkennzeichen alter, seit Jahren ungenutzter Code aktiv. Schon vor Börsenbeginn hatte ein internes System 97 automatische E-Mails mit Hinweis auf einen Fehler verschickt, ohne dass jemand reagierte. In den ersten 45 Minuten nach Börsenstart schickte das System mehr als vier Millionen Orders in den Markt, um 212 Kundenaufträge auszuführen; über 397 Millionen Aktien wurden gehandelt, der Verlust lag bei mehr als 460 Millionen US-Dollar. Knight musste sich übernehmen lassen.
+
+Die SEC bemängelte fehlende automatische Kontrollen direkt vor dem Markt, Finanzlimits, die die Orders nicht stoppen konnten, unzureichende Verfahren für Deployment und Tests sowie für den Umgang mit schweren Technikstörungen; die Strafe betrug 12 Millionen US-Dollar. Der Fall zeigt das Resilienz-Paradoxon ohne jede KI: Eine schnelle Automatik skaliert einen Fehler in Minuten, während Menschen in Stunden reagieren. Harte Limits und ein vorab erlaubter Kill Switch hätten den Schaden begrenzt.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Knight Capital 2012](../Präsentationen/Termin-10/assets/knight-capital-2012.png){fig-alt="97 Warn-E-Mails ohne Reaktion, fehlerhafter Code auf einem Server, über 4 Mio. Orders in 45 Minuten, Verlust über 460 Mio. US-Dollar" width="70%"}
+
 ## 3.5 Lernen als Risikoquelle
 
 Viele autonome Systeme sind lernfähig.
@@ -261,6 +319,16 @@ Zentrale Leitplanken sind:
 - klare Eskalations- und Abschaltmechanismen.
 
 Diese Leitplanken sind keine Einschränkung von Resilienz, sondern deren **Voraussetzung**.
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: Boeing 737 MAX"}
+Beim Flugzeugmuster Boeing 737 MAX sollte die Automatik MCAS (Maneuvering Characteristics Augmentation System) eine Neigung zum Aufbäumen ausgleichen, indem sie die Nase nach unten trimmt. Sie wertete dafür nur einen von zwei Anstellwinkelsensoren aus und konnte wiederholt auslösen. Bei den Abstürzen von Lion Air Flug 610 am 29. Oktober 2018 und Ethiopian Airlines Flug 302 am 10. März 2019 lieferte jeweils ein Sensor falsche Werte; 346 Menschen starben. MCAS war in den Handbüchern der Piloten zunächst nicht beschrieben. Der Bericht des Verkehrsausschusses im US-Repräsentantenhaus (September 2020) spricht von einer Verkettung aus fehlerhaften technischen Annahmen, mangelnder Transparenz von Boeing und unzureichender Aufsicht durch die FAA, die Prüfaufgaben an Boeing-Beschäftigte delegiert hatte.
+
+Nach dem weltweiten Flugverbot wurde MCAS so geändert, dass es beide Sensoren vergleicht, nur einmal auslöst und vom Piloten immer übersteuert werden kann; die FAA hob das Flugverbot am 18. November 2020 auf. Für autonome Systeme folgt daraus: Eine Automatik braucht unabhängige Eingaben, und ein Human Override wirkt nur, wenn Menschen die Automatik kennen, ihr Fehlverhalten erkennen und sie beherrschen können.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Boeing 737 MAX](../Präsentationen/Termin-10/assets/boeing-737max-mcas.png){fig-alt="Ein Sensor liefert falschen Wert, MCAS drückt Nase wiederholt nach unten, MCAS fehlte in den Handbüchern, 346 Tote; Nachbesserung" width="70%"}
 
 ## 3.7 Verantwortung im autonomen Betrieb
 
@@ -366,6 +434,16 @@ Solche Entscheidungen sind technisch oft effizient, aber gesellschaftlich proble
 
 Ein System kann stabil und resilient sein – und dennoch als **unfair oder illegitim** wahrgenommen werden.
 
+::: {.callout-tip title="Ergänzung zur Vorlesung: Toeslagenaffaire (Niederlande)"}
+In den Niederlanden setzte die Steuer- und Zuschlagsbehörde bei der Prüfung von Anträgen auf Kinderbetreuungszuschlag ein Risikomodell ein, das unter anderem das Merkmal „Niederländer ja/nein“ verwendete. Tausende Eltern wurden pauschal des Betrugs verdächtigt und mussten teils hohe Beträge zurückzahlen, häufig ohne nachvollziehbare Begründung. Die niederländische Datenschutzbehörde (Autoriteit Persoonsgegevens) stellte im Juli 2020 fest, dass die Verarbeitung der Staatsangehörigkeit unrechtmäßig und diskriminierend war; das Modell wurde stillgelegt, im Dezember 2021 folgte ein Bußgeld von 2,75 Millionen Euro. Ein parlamentarischer Untersuchungsausschuss sprach im Dezember 2020 von „beispiellosem Unrecht“ (Ongekend onrecht); am 15. Januar 2021 trat die Regierung zurück.
+
+Für die Resilienz zeigt der Fall: Ein System kann technisch stabil, effizient und konsistent sein – und zugleich illegitim. Ohne Transparenz, wirksamen Widerspruch und klare Verantwortung verliert es das Vertrauen, auf dem es beruht.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Toeslagenaffaire](../Präsentationen/Termin-10/assets/toeslagen.png){fig-alt="Risikomodell mit Merkmal Staatsangehörigkeit, pauschaler Betrugsverdacht, Tausende Familien verschuldet; Untersuchungsbericht, Rücktritt der Regierung, Bußgeld" width="70%"}
+
 ## 4.5 Verantwortung ohne Verantwortliche
 
 Moderne IT-Systeme basieren auf komplexen Ökosystemen:
@@ -381,6 +459,16 @@ Moderne IT-Systeme basieren auf komplexen Ökosystemen:
 In diesen Strukturen verteilt sich Verantwortung über viele Akteure. Im Krisenfall entsteht leicht eine **Verantwortungsdiffusion**, bei der sich Zuständigkeiten auflösen.
 
 Resilienz darf jedoch nicht mit Verantwortungslosigkeit verwechselt werden. Gesellschaftliche Akzeptanz resilienter Systeme erfordert **klare Verantwortlichkeiten**, auch in komplexen technischen Umgebungen.
+
+::: {.callout-tip title="Ergänzung zur Vorlesung: Post Office Horizon (Großbritannien)"}
+Zwischen 1999 und 2015 meldete die Buchhaltungssoftware Horizon (Fujitsu) in britischen Postfilialen Fehlbeträge. Die Post vertraute der Software und verfolgte die Betreiberinnen und Betreiber der Filialen, teils selbst als Anklägerin; es kam zu mehr als 900 Verurteilungen. Das englische Recht ging davon aus, dass Computer korrekt arbeiten, solange nichts Gegenteiliges belegt ist. Im Verfahren Bates gegen Post Office stellte der High Court im Dezember 2019 Fehler in Horizon fest. Der Post Office (Horizon System) Offences Act 2024 hob die Urteile in England, Wales und Nordirland auf; Schottland erließ ein eigenes Gesetz. Bis September 2026 wurden in England und Wales über 600 Personen rehabilitiert. Eine öffentliche Untersuchung arbeitet den Fall auf.
+
+Horizon ist ein Beispiel für Automation Bias auf institutioneller Ebene und für Verantwortungsdiffusion: Software, Hersteller und Post verwiesen aufeinander, und die Betroffenen hatten keinen wirksamen Weg, der Maschine zu widersprechen.
+
+Quellenangaben unter [Quellen](../quellen.html).
+:::
+
+![Post Office Horizon](../Präsentationen/Termin-10/assets/post-office-horizon.png){fig-alt="Software meldet Fehlbeträge, über 900 Betreiber verurteilt, 2019 stellt der High Court Fehler fest, 2024 hebt ein Gesetz die Urteile auf" width="70%"}
 
 ## 4.6 Ethik als Leitplanke resilienter Systeme
 

@@ -16,10 +16,19 @@ subtitle: "Wenn Technik entscheidet, Systeme lernen und Verantwortung diffus wir
 Nach diesem Termin können Studierende
 
 - verstehen, warum zukünftige Resilienzprobleme nicht primär technischer Natur sind,
-- erklären, weshalb Quantencomputing ein Resilienz- und kein reines Security-Thema ist,
-- Chancen und Risiken autonomer Systeme im Kontext von Resilienz einordnen,
+- erklären, weshalb Quantencomputing – und neuerdings auch KI – ein Resilienz- und kein reines Security-Thema für die Kryptografie ist,
+- die Dringlichkeit der Umstellung mit der Mosca-Ungleichung einschätzen und Crypto Agility als Resilienzfähigkeit begründen,
+- Chancen und Risiken autonomer Systeme im Kontext von Resilienz einordnen und Leitplanken ableiten,
 - erkennen, dass Resilienz gesellschaftlich wirksam und normativ geprägt ist,
-- zentrale Spannungsfelder zukünftiger Resilienzentscheidungen benennen.
+- an realen Fällen erklären, warum Organisationen unter Unsicherheit entscheiden müssen (Woche vom 30. November 2026), warum Austauschbarkeit wichtiger ist als das beste Verfahren (ROCA/Estland), wie schnell Automatik Fehler skaliert (Knight Capital), wann ein Override wirkt (Boeing 737 MAX) und warum Stabilität keine Legitimität ersetzt (Toeslagenaffaire, Post Office Horizon).
+
+# Einstieg: die Woche vom 30. November 2026
+
+Am 30. November 2026 veröffentlichte Anthropic vier theoretische Papiere zu Gitter-Kryptografie, deren zentrales Ergebnis unveröffentlichte KI-Modelle gefunden hatten; nach Anthropic und einer Gruppe unabhängiger Kryptografen betrifft es eingesetzte Systeme nicht. Am 2. Dezember forderte die NSA die Betreiber nationaler Sicherheitssysteme auf, die Umstellung auf Post-Quanten-Kryptografie sofort zu beschleunigen – Anlass waren Entdeckungen, die führende KI-Unternehmen vertraulich gemeldet hatten. Am selben Tag erklärten NSA, CISA und ONCD, es gebe keine unmittelbare und großflächige Bedrohung. Acht große Technologieunternehmen unterstützten den Aufruf, das BSI stellte am 3. Dezember seine eigenen Fristen unter Vorbehalt, und am 5. Dezember zogen Anthropic und OpenAI ihre eigene Umstellung auf das erste Halbjahr 2027 vor (Stand 6. Dezember 2026).
+
+![Die Woche vom 30. November 2026](../Präsentationen/Termin-10/assets/woche-30-november-2026.png){fig-alt="Zeitleiste vom 30. November bis 5. Dezember 2026 mit den Mitteilungen von Anthropic, NSA, BSI sowie Anthropic und OpenAI" width="65%"}
+
+Notfall oder nicht? Die Signale widersprechen sich: „sofort“ und „keine akute Gefahr“ zugleich. Genau das ist das Thema dieser Sitzung – entscheiden, bevor man alles weiß. Und die Bedrohung für Kryptografie muss nicht von Quantencomputern kommen.
 
 # Fachinhalte
 
@@ -27,31 +36,55 @@ Nach diesem Termin können Studierende
 
 Resilienz ≠ Vermeidung von Störungen. Resilienz = Reagieren · Wiederherstellen · Anpassen – im Zusammenspiel aus Technik (Architekturen, Backups, DR), Organisation (Rollen, Prozesse, Kommunikation) und Mensch (Entscheidung, Verantwortung, Lernen).
 
-Dahinter steht eine meist unausgesprochene Annahme: **Der Mensch ist die letzte Entscheidungsinstanz.** Entscheidungen sind erklärbar, Verantwortung ist zuordenbar, Kontrolle ist zumindest theoretisch möglich. Diese Annahme gerät ins Wanken: Kryptografie kann rückwirkend brechen, Systeme entscheiden schneller als Menschen, Entscheidungen werden an Modelle und Plattformen ausgelagert, Verantwortung verteilt sich über Lieferketten.
+Dahinter steht eine meist unausgesprochene Annahme: **Der Mensch ist die letzte Entscheidungsinstanz.** Entscheidungen sind erklärbar, Verantwortung ist zuordenbar, die Vergangenheit ist sicher. Diese Annahme bricht an drei Linien: Kryptografie kann rückwirkend brechen (Zeit und Vertrauen), Systeme handeln schneller als Menschen (Entscheidung und Autonomie), Verantwortung verteilt sich und Entscheidungen brauchen Legitimität (Gesellschaft und Ethik).
 
-## Block 1: Resilienz und Zeit – Quantencomputing
+## Block 1: Resilienz und Zeit – Quantencomputing und Kryptografie
 
 Klassische Modelle behandeln Störungen als zeitlich abgegrenzte Ereignisse: Ursache und Wirkung liegen nah beieinander, die Vergangenheit gilt als stabil, Schutzmaßnahmen wirken nach vorn. Kryptografie gilt als zeitlich robuster Vertrauensanker.
 
-Quantencomputer sind keine schnelleren PCs. Relevant sind nicht physikalische Details, sondern die Gefährdung von asymmetrischer Kryptografie (RSA, ECC), digitalen Signaturen und langfristiger Vertraulichkeit. Angriffsszenario **„Harvest now, decrypt later“**: Daten werden heute abgegriffen und später entschlüsselt.
+Quantencomputer sind keine schnelleren PCs. Sie bedrohen gezielt asymmetrische Verfahren (RSA, elliptische Kurven) – also Schlüsselaustausch und digitale Signaturen. Symmetrische Verfahren wie AES gelten mit ausreichender Schlüssellänge als robust. Angriffsszenario **„Harvest now, decrypt later“**: Daten werden heute abgegriffen und später entschlüsselt.
 
 **Quantencomputing ist ein Resilienzproblem**, weil der Schaden zeitverzögert entsteht und Archive, Backups, Identitäten und Vertrauensketten betrifft. Der Vertrauensverlust – Daten gelten nicht mehr als authentisch, Signaturen verlieren Beweiskraft – ist oft nicht reversibel und lässt sich nicht durch Wiederanlauf reparieren.
 
-**Crypto Agility** ist die Antwort: Anpassungsfähigkeit statt Algorithmus-Fetisch. Resiliente Systeme können Algorithmen austauschen, Schlüssel erneuern und Vertrauensketten migrieren – mit langfristiger Governance statt punktueller Umstellung. Grenzen: Langzeitarchive lassen sich nicht einfach neu signieren, Vertrauensbeziehungen wirken organisationsübergreifend, und Migration erzeugt neue Risiken (Inkompatibilität, Unterbrechungen, Fehlkonfiguration).
+**Wie dringend?** Die **Mosca-Ungleichung** [@mosca2018] gibt eine Faustregel: Gilt *x + y > z* (x = Schutzdauer der Daten, y = Dauer der Umstellung, z = Zeit bis zum Bruch), sind Daten schon heute gefährdet. Frühere kryptografische Umstellungen dauerten nach NIST 10–20 Jahre [@nistir8547]. z schrumpft: 2025 schätzte Gidney [@gidney2025], dass RSA-2048 mit weniger als einer Million Qubits in unter einer Woche zu brechen wäre (2019: 20 Millionen).
+
+![Mosca-Ungleichung](../Präsentationen/Termin-10/assets/mosca-ungleichung.png){fig-alt="Balken: Migrationsdauer plus Schutzdauer reichen über die Zeit bis zum Bruch hinaus; die Lücke ist ungeschützt" width="60%"}
+
+**Die Fristen:** NIST hat im August 2024 die ersten Post-Quanten-Standards veröffentlicht (ML-KEM für den Schlüsselaustausch, ML-DSA und SLH-DSA für Signaturen). Der EU-Fahrplan (Juni 2025) verlangt den Beginn der Umstellung bis Ende 2026, Hochrisiko-Anwendungen bis Ende 2030 und so viel wie möglich bis 2035. NIST IR 8547 (Oktober 2026) erklärt RSA und ECC nach 2030 für „deprecated“ und nach 2035 für unzulässig. Nach der BSI-Leitlinie dürfen klassische asymmetrische Verfahren ab Ende 2031 nur noch hybrid eingesetzt werden; im Dezember 2026 stellte das BSI seine Fristen unter Vorbehalt.
+
+![Fristen für die Umstellung](../Präsentationen/Termin-10/assets/pqc-fristen.png){fig-alt="Zeitleiste 2024 bis 2035 mit NIST-Standards und Fristen von NIST, EU und BSI" width="60%"}
+
+### Fallbeispiel: ROCA und Estland 2017
+
+Im Herbst 2017 wurde ein Fehler in der RSA-Schlüsselerzeugung einer verbreiteten Chip-Bibliothek bekannt (ROCA, CVE-2017-15361): Aus dem öffentlichen Schlüssel ließ sich der private berechnen. In Estland waren rund 760.000 Ausweise betroffen, mit denen rund 5.000 Dienste genutzt werden. Am 3. November 2017 sperrte Estland die Zertifikate. Weil das Land eine Fernaktualisierung aufgebaut hatte, konnten die Karten auf neue Schlüssel mit elliptischen Kurven umgestellt werden; bis zum 8. Dezember waren rund 330.000 erneuert. Mehrere Krypto-Bibliotheken im Chip, Sperren statt Widerrufen und Mobile-ID als zweiter Weg begrenzten den Schaden. **Resilient ist, wer das Verfahren austauschen kann.**
+
+![ROCA und Estland 2017](../Präsentationen/Termin-10/assets/roca-estland-2017.png){fig-alt="Schwachstelle in der Schlüsselerzeugung, Estland sperrt 760.000 Zertifikate, Fernaktualisierung auf elliptische Kurven" width="65%"}
+
+**Crypto Agility** ist die Antwort: Anpassungsfähigkeit statt Algorithmus-Fetisch. Dazu gehören ein Inventar der eingesetzten Kryptografie (auch in Firmware, Geräten und Lieferantenprodukten), austauschbare Algorithmen, Schlüssel und Zertifikate, hybride Verfahren und Prioritäten für langlebige Daten und Vertrauensanker. Grenzen: Abgegriffene Daten bleiben abgegriffen, Langzeitarchive lassen sich nicht einfach neu signieren, Firmware-Signaturen und Hardware-Vertrauensanker sind kaum nachrüstbar (deshalb beim Einkauf entscheiden), Vertrauensbeziehungen wirken organisationsübergreifend, und Migration erzeugt neue Risiken.
 
 > „Resilienz bedeutet künftig, mit unsicherer Vergangenheit zu leben.“
 
 ## Block 2: Resilienz und Entscheidung – autonome Systeme
 
-Automatisierung (Monitoring, Failover, Load Balancing) folgt definierten Regeln. Autonome Systeme gehen darüber hinaus: selbstüberwachende Systeme, automatisierte Incident Response, Self-healing Infrastructure, KI-gestützte Entscheidungen ohne menschliche Freigabe.
+Automatisierung (Monitoring, Failover, Load Balancing) folgt definierten Regeln. Autonome Systeme gehen darüber hinaus: automatisierte Incident Response, Self-healing Infrastructure, KI-Agenten, die ohne menschliche Freigabe handeln. Eine einfache Stufung (keine Norm): Regel – Empfehlung – Freigabe (Human in the Loop) – Veto (Human on the Loop) – Autonomie (Human out of the Loop).
 
-**Das Resilienz-Paradoxon:** Autonome Systeme erhöhen Reaktionsgeschwindigkeit, Skalierbarkeit und Konsistenz. Zugleich sinken Transparenz, Nachvollziehbarkeit und menschliche Kontrolle. **Autonomie erhöht operative Resilienz – und senkt epistemische Resilienz.**
+![Von der Regel zur Autonomie](../Präsentationen/Termin-10/assets/autonomie-stufen.png){fig-alt="Fünf Stufen von Regel bis Autonomie; Geschwindigkeit steigt, Eingriffsmöglichkeit sinkt" width="60%"}
 
-Der zentrale Zielkonflikt verschiebt sich von *Verfügbarkeit vs. Sicherheit* zu *Geschwindigkeit vs. Kontrolle*. In Krisen rettet Geschwindigkeit Systeme, aber Fehlentscheidungen skalieren sofort. Wo ist bewusste Verzögerung ein Schutzmechanismus? Wann ist menschliches Zögern Teil der Resilienz?
+### Fallbeispiel: Knight Capital 2012
 
-**Lernen als Risiko:** Lernende Systeme können sich an vergangene Krisen überanpassen, falsche Korrelationen verstärken oder auf implizite Ziele optimieren, die menschlichen Werten widersprechen.
+Am 1. August 2012 ging bei dem US-Wertpapierhändler Knight Capital neue Handelssoftware in Betrieb; auf einem von acht Servern fehlte das Update, alter Code wurde aktiv. 97 automatische Warn-E-Mails vor Börsenbeginn blieben ohne Reaktion. In 45 Minuten schickte das System über vier Millionen Orders für 212 Kundenaufträge in den Markt; der Verlust lag bei über 460 Millionen US-Dollar. Die SEC bemängelte fehlende automatische Limits und Verfahren für den Störfall. **Fehler skalieren in Minuten, Menschen reagieren in Stunden.**
 
-**Leitplanken:** klare Grenzen für autonome Entscheidungen, menschliche Eingriffspunkte („Human Override“), Transparenz und Logging, vorab definierte No-Go-Zonen, Eskalations- und Abschaltmechanismen. Verantwortung verteilt sich über Entwickler, Betreiber, Management und Anbieter – bleibt aber menschlich.
+![Knight Capital 2012](../Präsentationen/Termin-10/assets/knight-capital-2012.png){fig-alt="97 Warn-E-Mails ohne Reaktion, fehlerhafter Code auf einem Server, über 4 Mio. Orders in 45 Minuten, Verlust über 460 Mio. US-Dollar" width="65%"}
+
+**Das Resilienz-Paradoxon:** Autonome Systeme erhöhen Reaktionsgeschwindigkeit, Skalierbarkeit und Konsistenz. Zugleich sinken Transparenz, Nachvollziehbarkeit und menschliche Kontrolle. **Autonomie erhöht operative Resilienz – und senkt epistemische Resilienz.** Der Zielkonflikt verschiebt sich von *Verfügbarkeit vs. Sicherheit* zu *Geschwindigkeit vs. Kontrolle*. Lernende Systeme bringen ein zusätzliches Risiko: Sie können sich an vergangene Krisen überanpassen, falsche Korrelationen verstärken oder auf ungewollte Ziele optimieren.
+
+### Fallbeispiel: Boeing 737 MAX
+
+Die Automatik MCAS sollte beim 737 MAX ein Aufbäumen verhindern und drückte die Nase nach unten – gespeist von einem einzigen Anstellwinkelsensor und mit der Möglichkeit, wiederholt auszulösen. MCAS fehlte zunächst in den Handbüchern der Piloten. Bei den Abstürzen von Lion Air (Oktober 2018) und Ethiopian Airlines (März 2019) lieferte jeweils ein Sensor falsche Werte; 346 Menschen starben. Nach dem Flugverbot vergleicht MCAS zwei Sensoren, löst nur einmal aus und kann immer übersteuert werden. **Ein Override wirkt nur, wenn Menschen die Automatik kennen und beherrschen.**
+
+![Boeing 737 MAX](../Präsentationen/Termin-10/assets/boeing-737max-mcas.png){fig-alt="Ein Sensor liefert falschen Wert, MCAS drückt Nase wiederholt nach unten, MCAS fehlte in den Handbüchern, 346 Tote; Nachbesserung" width="65%"}
+
+**Leitplanken:** klare Entscheidungsgrenzen, harte Limits und ein vorab erlaubter Kill Switch, ein Human Override, den Menschen kennen und beherrschen, unabhängige Eingaben statt eines einzigen Sensors, Logging und Erklärbarkeit, No-Go-Zonen (Safety bleibt außerhalb der Autonomie). Der EU AI Act verlangt für Hochrisiko-KI menschliche Aufsicht (Art. 14); die Pflichten gelten nach dem Digital Omnibus für eigenständige Hochrisiko-Systeme ab 2. Dezember 2027. Verantwortung verteilt sich über Entwickler, Betreiber, Management, Anbieter und Aufsicht – bleibt aber menschlich. **Automation Bias** – Menschen folgen der Maschine, auch wenn sie irrt – verschärft das Problem.
 
 > „Ein System, das sich selbst heilt, muss sich auch selbst erklären können.“
 
@@ -60,24 +93,69 @@ Der zentrale Zielkonflikt verschiebt sich von *Verfügbarkeit vs. Sicherheit* zu
 - **Resilienz ist gesellschaftlich wirksam:** Resiliente Systeme entscheiden über Versorgung, Teilhabe und Sicherheit.
 - **Resilienz ist nicht wertneutral:** Schon die Wiederanlaufreihenfolge ist normativ. Wer wird bevorzugt versorgt? Welche Dienste gelten als kritisch? Welche Risiken werden für wen akzeptiert?
 - **Resilienz ist ungleich verteilt:** Große Organisationen haben mehr Redundanz und Ressourcen; kleine Akteure mehr Abhängigkeiten. Resilienz kann Ungleichheit verstärken.
-- **Legitimität automatisierter Entscheidungen:** Systeme priorisieren Services, Nutzer, Regionen nach technisch sinnvollen, gesellschaftlich intransparenten Kriterien.
+
+### Fallbeispiel: Toeslagenaffaire (Niederlande)
+
+Ein Risikomodell der niederländischen Zuschlagsbehörde bewertete Anträge auf Kinderbetreuungszuschlag unter anderem nach dem Merkmal „Niederländer ja/nein“. Tausende Eltern wurden pauschal des Betrugs verdächtigt und mussten Geld zurückzahlen. Die Datenschutzbehörde stellte 2020 fest, dass die Verarbeitung der Staatsangehörigkeit unrechtmäßig und diskriminierend war (Bußgeld 2,75 Mio. Euro im Dezember 2021); ein Untersuchungsausschuss sprach von „beispiellosem Unrecht“, und am 15. Januar 2021 trat die Regierung zurück. **Ein System kann stabil und zugleich illegitim sein.**
+
+![Toeslagenaffaire](../Präsentationen/Termin-10/assets/toeslagen.png){fig-alt="Risikomodell mit Merkmal Staatsangehörigkeit, pauschaler Betrugsverdacht, Tausende Familien verschuldet; Untersuchungsbericht, Rücktritt der Regierung, Bußgeld" width="65%"}
+
+### Fallbeispiel: Post Office Horizon (Großbritannien)
+
+Zwischen 1999 und 2015 meldete die Buchhaltungssoftware Horizon Fehlbeträge in britischen Postfilialen. Die Post vertraute der Software mehr als den Menschen; es kam zu über 900 Verurteilungen. 2019 stellte der High Court Fehler in Horizon fest, 2024 hob ein Gesetz die Urteile auf. **Der Computer hat nicht automatisch recht** – und wer niemandem widersprechen kann, ist der Maschine ausgeliefert.
+
+![Post Office Horizon](../Präsentationen/Termin-10/assets/post-office-horizon.png){fig-alt="Software meldet Fehlbeträge, über 900 Betreiber verurteilt, 2019 stellt der High Court Fehler fest, 2024 hebt ein Gesetz die Urteile auf" width="65%"}
+
 - **Verantwortung ohne Verantwortliche:** Cloud, KI-Modelle, Lieferketten und Open Source verteilen Verantwortung; Haftung, Erklärung und Kontrolle werden unscharf.
-- **Ethik als Leitplanke:** Was darf ein System, was soll es nicht – besonders bei autonomen Entscheidungen, Ressourcenknappheit und Krisenpriorisierung.
+- **Ethik als Leitplanke:** Was darf ein System, was soll es nicht – vor der Krise festlegen, besonders bei autonomen Entscheidungen, Ressourcenknappheit und Krisenpriorisierung.
+- **Widerspruch ermöglichen:** Wer von einer automatisierten Entscheidung betroffen ist, braucht einen Weg zum Menschen (vgl. Art. 22 DSGVO).
 - **Resilienz vs. Freiheit:** Mehr Resilienz bedeutet oft mehr Überwachung, mehr Kontrolle, weniger individuelle Autonomie. Dieser Zielkonflikt lässt sich nicht technisch auflösen.
 
 > „Ein resilientes System, dem niemand vertraut, ist nicht resilient.“
 
 ## Zusammenführung
 
-Zukünftige Resilienz entsteht im Spannungsfeld dreier Dimensionen, die nicht unabhängig optimiert werden können: **Zeit und Vertrauen** (Quantencomputing), **Entscheidung und Autonomie** (autonome Systeme), **Gesellschaft und Ethik** (Legitimität, Verantwortung, Akzeptanz).
+Zukünftige Resilienz entsteht im Spannungsfeld dreier Dimensionen, die nicht unabhängig optimiert werden können: **Zeit und Vertrauen** (Kryptografie, langlebige Daten), **Entscheidung und Autonomie** (Automatik, KI-Agenten), **Legitimität und Akzeptanz** (Fairness, Widerspruch, Verantwortung).
 
 Neue Resilienzfragen: Wie viel Autonomie verträgt ein System? Wo muss der Mensch zwingend entscheiden? Wie erklären wir maschinelle Entscheidungen? Wie lange muss Vertrauen halten? Wer trägt Verantwortung im Grenzfall?
 
-Neue Resilienzfähigkeiten: Crypto Agility (nicht nur Post-Quantum), Governance für Autonomie, Erklärbarkeit und Transparenz, ethische Leitplanken, gesellschaftliche Einbettung.
+Neue Resilienzfähigkeiten: Crypto Agility, Governance für Autonomie, Erklärbarkeit und Transparenz, ethische Leitplanken und Widerspruchswege, gesellschaftliche Einbettung.
 
-Resilienz ist keine IT-Disziplin mehr: Entscheidungen sind strategisch, Auswirkungen gesellschaftlich, Verantwortung liegt bei Führung und Governance. **IT liefert Fähigkeiten – nicht Werte.**
+Resilienz ist keine reine IT-Disziplin mehr: Entscheidungen sind strategisch, Auswirkungen gesellschaftlich, Verantwortung liegt bei Führung und Governance. **IT liefert Fähigkeiten – nicht Werte.**
 
-> Die größte Herausforderung zukünftiger Resilienz ist nicht Technik – sondern Verantwortung unter Unsicherheit.
+## Was die Fälle zeigen
+
+| Fall | Dimension | Lehre |
+|---|---|---|
+| Woche vom 30. November 2026 | Zeit und Vertrauen | Entscheiden, bevor man alles weiß |
+| ROCA/Estland 2017 | Zeit und Vertrauen | Resilient ist, wer Kryptografie austauschen kann |
+| Knight Capital 2012 | Autonomie | Ohne Limits und Kill Switch skaliert der Fehler |
+| Boeing 737 MAX | Autonomie | Ein Override wirkt nur, wenn Menschen ihn kennen |
+| Toeslagenaffaire | Legitimität | Stabil ist nicht gleich legitim |
+| Post Office Horizon | Legitimität | Der Computer hat nicht automatisch recht |
+
+## Häufige Irrtümer
+
+| Irrtum | Gegenbeispiel |
+|---|---|
+| „Quantencomputer gibt es noch nicht, also haben wir Zeit.“ | Harvest now, decrypt later und Mosca: Was heute abgegriffen wird, ist morgen lesbar |
+| „Mit Post-Quanten-Verfahren ist das Thema erledigt.“ | Dezember 2026: Auch neue Verfahren werden analysiert; resilient ist, wer wechseln kann |
+| „Kryptografie bricht nur durch Quantencomputer.“ | ROCA 2017: ein Implementierungsfehler; Dezember 2026: KI-Entdeckungen |
+| „Je schneller die Automatik, desto resilienter.“ | Knight Capital 2012: 45 Minuten, über 460 Mio. US-Dollar |
+| „Der Pilot kann ja jederzeit eingreifen.“ | Boeing 737 MAX: Override ohne Wissen um die Automatik |
+| „Ein stabiles, effizientes System ist ein gutes System.“ | Toeslagenaffaire: stabil, aber diskriminierend und illegitim |
+| „Was das System sagt, stimmt.“ | Post Office Horizon: über 900 Verurteilungen auf Basis fehlerhafter Software |
+
+## Regulatorischer Bezug
+
+| Referenz | Beitrag |
+|---|---|
+| NIST FIPS 203–205 [@fips203; @fips204; @fips205] | erste Post-Quanten-Standards (ML-KEM, ML-DSA, SLH-DSA) |
+| NIST IR 8547 [@nistir8547] | Übergangsplan: RSA und ECC nach 2030 „deprecated“, nach 2035 unzulässig |
+| EU-Fahrplan zur Post-Quanten-Kryptografie [@eupqcroadmap] | Beginn bis Ende 2026, Hochrisiko bis Ende 2030, möglichst alles bis 2035 |
+| BSI TR-02102-1 und nationale Leitlinie | Empfehlung hybrider Verfahren; Fristen seit Dezember 2026 unter Vorbehalt |
+| EU AI Act [@euaiact] | menschliche Aufsicht über Hochrisiko-KI (Art. 14); Pflichten ab 2. Dezember 2027 |
+| DSGVO [@dsgvo] | Art. 22: keine ausschließlich automatisierte Entscheidung mit erheblicher Wirkung ohne Schutzmaßnahmen |
 
 # Übung: Resilienz im Jahr 2035
 
@@ -106,24 +184,33 @@ Resilienz ist keine IT-Disziplin mehr: Entscheidungen sind strategisch, Auswirku
 
 **Plenum (ca. 30 Minuten):** Wo widersprechen sich die Entscheidungen? Welche Konflikte waren nicht auflösbar? Wo kollidieren technische und gesellschaftliche Resilienz? Welche Entscheidungen würdet ihr öffentlich vertreten wollen?
 
+**Hilfe aus den Fällen:** Die Signaturen im Archiv – was hat Estland 2017 getan? Die autonomen Schutzsysteme – wer darf sie stoppen (Knight, 737 MAX)? Die regionalen Einschränkungen – wer wird zuerst wieder versorgt, und wie können Betroffene widersprechen (Toeslagen)? Wem glauben wir, wenn Systeme und Menschen vor Ort Verschiedenes sagen (Horizon)?
+
 **Reflexion:** Was hat die Übung am Resilienzverständnis verändert? Welche Annahmen aus früheren Sitzungen wurden infrage gestellt? Resilienz zeigt sich nicht im reibungslosen Betrieb, sondern im Umgang mit Zielkonflikten unter Unsicherheit.
 
 # Prüfungsrelevante Leitfragen
 
-Das Skript enthält für diese Sitzung keine eigene Leitfragenliste. Aus den Lernzielen ergeben sich:
+1. Warum ist Quantencomputing ein Resilienz- und kein reines Security-Thema? Was bedeutet „Harvest now, decrypt later“?
+2. Erläutern Sie die Mosca-Ungleichung. Für welche Daten Ihrer Organisation ist sie besonders kritisch?
+3. Was ist Crypto Agility? Zeigen Sie am Fall ROCA/Estland, welche Fähigkeiten den Schaden begrenzt haben, und nennen Sie die Grenzen.
+4. Die NSA fordert im Dezember 2026 „sofort“ zu handeln, US-Behörden sehen zugleich keine unmittelbare Bedrohung. Wie entscheiden Sie als CISO – und warum?
+5. Erläutern Sie das Resilienz-Paradoxon autonomer Systeme am Fall Knight Capital.
+6. Welche Leitplanken brauchen autonome Systeme? Was macht einen Human Override wirksam (Boeing 737 MAX)?
+7. Warum ist Human-in-the-Loop ein zentrales Resilienzprinzip? (Probeklausur, Frage 20)
+8. Warum ist Resilienz nicht wertneutral? Nennen Sie ein Beispiel.
+9. Was zeigen die Toeslagenaffaire und der Fall Post Office Horizon über das Verhältnis von Stabilität und Legitimität?
 
-- Warum ist Quantencomputing ein Resilienz- und kein reines Security-Thema? Was bedeutet „Harvest now, decrypt later“?
-- Was ist Crypto Agility, und wo liegen ihre Grenzen?
-- Erläutern Sie das Resilienz-Paradoxon autonomer Systeme.
-- Welche Leitplanken brauchen autonome Systeme?
-- Warum ist Resilienz nicht wertneutral? Nennen Sie ein Beispiel.
-- Warum ist Human-in-the-Loop ein zentrales Resilienzprinzip? (Probeklausur, Frage 20)
+Für die Klausur gilt: Entscheidend ist nicht das Aufzählen von Maßnahmen, sondern Begründung, Einordnung und Abwägung von Zielkonflikten – Geschwindigkeit gegen Kontrolle, Stabilität gegen Legitimität, Schutz heute gegen Schutz morgen.
 
 # Abschluss der Lehrveranstaltung
 
 > „Resilienz ist keine Eigenschaft von Systemen. Sie ist eine Fähigkeit von Menschen, Organisationen und Gesellschaften.“
 
-**Nächster Termin:** Klausur.
+**Nächster Termin:** Klausur. Zur Vorbereitung eignen sich die Leitfragen der Lernseiten 1–10, die Synthesetabellen „Was die Fälle zeigen“ und die Probeklausur.
+
+::: {.callout-note title="Hinweis zur Aktualität"}
+Die Lage zur Post-Quanten-Kryptografie hat sich im Dezember 2026 schnell entwickelt; die Angaben auf dieser Seite haben den Stand 6. Dezember 2026. Siehe [Hinweise zur Aktualität](../quellen.html#hinweise-zur-aktualität), Hinweis 12.
+:::
 
 # Material aus dem Archiv
 
